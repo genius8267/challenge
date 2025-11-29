@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소상공인 AI 도우미 - 기술 경쟁력 비교</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        /* 기술 차별점 카드 */
+        .tech-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .tech-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .card-rag::before { background: linear-gradient(90deg, #22c55e, #16a34a); }
+        .card-nlu::before { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .card-verify::before { background: linear-gradient(90deg, #a855f7, #7c3aed); }
+        .card-voice::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .card-rag .card-icon { background: rgba(34, 197, 94, 0.2); }
+        .card-nlu .card-icon { background: rgba(59, 130, 246, 0.2); }
+        .card-verify .card-icon { background: rgba(168, 85, 247, 0.2); }
+        .card-voice .card-icon { background: rgba(245, 158, 11, 0.2); }
+
+        .card-title h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 5px;
+        }
+
+        .card-title span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .differentiators {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .diff-item {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .diff-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diff-badge {
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .card-rag .diff-badge { background: rgba(34, 197, 94, 0.3); color: #22c55e; }
+        .card-nlu .diff-badge { background: rgba(59, 130, 246, 0.3); color: #3b82f6; }
+        .card-verify .diff-badge { background: rgba(168, 85, 247, 0.3); color: #a855f7; }
+        .card-voice .diff-badge { background: rgba(245, 158, 11, 0.3); color: #f59e0b; }
+
+        .diff-item p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* 비교 테이블 */
+        .comparison-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 18px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .comparison-table th {
+            background: rgba(15, 23, 42, 0.5);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .comparison-table th:first-child {
+            text-align: left;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .check-yes {
+            color: #22c55e;
+            font-size: 1.3rem;
+        }
+
+        .check-partial {
+            color: #f59e0b;
+            font-size: 1.3rem;
+        }
+
+        .check-no {
+            color: #ef4444;
+            font-size: 1.3rem;
+        }
+
+        .our-solution {
+            background: rgba(59, 130, 246, 0.1) !important;
+        }
+
+        .our-solution th {
+            background: rgba(59, 130, 246, 0.2) !important;
+            color: #3b82f6 !important;
+        }
+
+        /* 알고리즘 상세 */
+        .algorithm-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .algorithm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .algorithm-card {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .algorithm-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .algorithm-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        .algorithm-header h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .algorithm-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            color: #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .step-content span {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* 파운데이션 모델 전략 */
+        .foundation-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .foundation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .foundation-card {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .foundation-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .foundation-card:nth-child(1) .foundation-icon { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .foundation-card:nth-child(2) .foundation-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .foundation-card:nth-child(3) .foundation-icon { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+
+        .foundation-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .foundation-card p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* 확장 방향 */
+        .expansion-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .expansion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .expansion-card {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 4px solid;
+        }
+
+        .expansion-card:nth-child(1) { border-left-color: #22c55e; }
+        .expansion-card:nth-child(2) { border-left-color: #3b82f6; }
+        .expansion-card:nth-child(3) { border-left-color: #a855f7; }
+        .expansion-card:nth-child(4) { border-left-color: #f59e0b; }
+
+        .expansion-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .expansion-card p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* 기술 스택 */
+        .tech-stack {
+            margin-top: 50px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .stack-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .stack-category {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .stack-category h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stack-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stack-item {
+            padding: 8px 16px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #93c5fd;
+        }
+
+        @media (max-width: 1024px) {
+            .foundation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .algorithm-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .tech-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>기술 경쟁력 분석</h1>
+            <p>소상공인 AI 도우미의 핵심 기술 차별점</p>
+        </div>
+
+        <!-- 핵심 기술 차별점 -->
+        <div class="tech-cards">
+            <div class="tech-card card-rag">
+                <div class="card-header">
+                    <div class="card-icon">🔍</div>
+                    <div class="card-title">
+                        <h3>고도화된 RAG 파이프라인</h3>
+                        <span>Retrieval-Augmented Generation</span>
+                    </div>
+                </div>
+                <div class="differentiators">
+                    <div class="diff-item">
+                        <h4>문서 유형별 최적화 청킹 <span class="diff-badge">차별점</span></h4>
+                        <p>정책 공고는 논리적 섹션, 법령은 조문 단위, FAQ는 Q/A 쌍 단위로 청킹하여 검색 효율과 의미론적 완결성 극대화</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>다단계 하이브리드 검색 <span class="diff-badge">차별점</span></h4>
+                        <p>BM25 + 벡터 검색 결합, 메타데이터 필터링, Cross-Encoder 리랭킹으로 정책명 키워드 정확도와 의미 유사도 동시 보장</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card card-nlu">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-title">
+                        <h3>도메인 특화 NLU</h3>
+                        <span>Natural Language Understanding</span>
+                    </div>
+                </div>
+                <div class="differentiators">
+                    <div class="diff-item">
+                        <h4>실 데이터 기반 학습 <span class="diff-badge">차별점</span></h4>
+                        <p>실제 콜센터 상담 이력의 라벨 데이터로 인텐트 분류 및 정책 매핑 모델 지도 학습, 복합 인텐트 대응</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>상황인지 기반 추천 <span class="diff-badge">차별점</span></h4>
+                        <p>사용자 프로필(업종, 업력, 지역)과 유사 사용자 이력 기반 Learning to Rank 모델로 개인화된 정책 추천</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card card-verify">
+                <div class="card-header">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-title">
+                        <h3>환각 제어 아키텍처</h3>
+                        <span>Hallucination Control</span>
+                    </div>
+                </div>
+                <div class="differentiators">
+                    <div class="diff-item">
+                        <h4>Answer Verifier 도입 <span class="diff-badge">차별점</span></h4>
+                        <p>생성된 답변과 원본 문서 간 사실 일치 검증 모델, 검증 점수 미달 시 재생성 또는 상담사 연결 안내</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>템플릿 기반 구조화 생성 <span class="diff-badge">차별점</span></h4>
+                        <p>정책 유형별 정의된 템플릿(지원대상, 내용, 기간, 주의사항)으로 정보 누락 방지 및 일관성 유지</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card card-voice">
+                <div class="card-header">
+                    <div class="card-icon">🎤</div>
+                    <div class="card-title">
+                        <h3>엔터프라이즈 보이스 에이전트</h3>
+                        <span>Voice Agent Technology</span>
+                    </div>
+                </div>
+                <div class="differentiators">
+                    <div class="diff-item">
+                        <h4>저지연 실시간 응답 <span class="diff-badge">차별점</span></h4>
+                        <p>고성능 STT/TTS 및 스트리밍 처리로 1초 이내 응답, 사람과 유사한 자연스러운 대화 경험 제공</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>지능형 턴테이킹 <span class="diff-badge">차별점</span></h4>
+                        <p>음성 활동 감지(VAD) 기반 자연스러운 대화 교대, 끊김 없는 실시간 상담 지원</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 기존 솔루션 비교 -->
+        <div class="comparison-section">
+            <div class="section-title">
+                <h2>📊 기존 솔루션 대비 비교</h2>
+                <p>단순 FAQ 챗봇 / 규칙 기반 상담봇 / 제안 솔루션 비교</p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">기능 항목</th>
+                        <th style="width: 20%;">단순 FAQ 챗봇</th>
+                        <th style="width: 20%;">규칙 기반 상담봇</th>
+                        <th style="width: 30%;" class="our-solution">제안 솔루션 (AI 도우미)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>자연어 질의 이해</td>
+                        <td><span class="check-partial">△</span> 키워드 매칭</td>
+                        <td><span class="check-partial">△</span> 패턴 매칭</td>
+                        <td class="our-solution"><span class="check-yes">●</span> LLM 기반 완전 이해</td>
+                    </tr>
+                    <tr>
+                        <td>복합 질의 처리</td>
+                        <td><span class="check-no">✗</span></td>
+                        <td><span class="check-partial">△</span> 제한적</td>
+                        <td class="our-solution"><span class="check-yes">●</span> 멀티 인텐트 처리</td>
+                    </tr>
+                    <tr>
+                        <td>맞춤형 정책 추천</td>
+                        <td><span class="check-no">✗</span></td>
+                        <td><span class="check-partial">△</span> 조건 기반</td>
+                        <td class="our-solution"><span class="check-yes">●</span> AI 개인화 추천</td>
+                    </tr>
+                    <tr>
+                        <td>상권 분석 제공</td>
+                        <td><span class="check-no">✗</span></td>
+                        <td><span class="check-no">✗</span></td>
+                        <td class="our-solution"><span class="check-yes">●</span> 실시간 통계 분석</td>
+                    </tr>
+                    <tr>
+                        <td>환각 제어</td>
+                        <td><span class="check-partial">△</span> N/A (고정 응답)</td>
+                        <td><span class="check-partial">△</span> N/A (고정 응답)</td>
+                        <td class="our-solution"><span class="check-yes">●</span> Verifier + 출처 명시</td>
+                    </tr>
+                    <tr>
+                        <td>음성 상담 지원</td>
+                        <td><span class="check-no">✗</span></td>
+                        <td><span class="check-partial">△</span> IVR 수준</td>
+                        <td class="our-solution"><span class="check-yes">●</span> 자연어 음성 대화</td>
+                    </tr>
+                    <tr>
+                        <td>24시간 대응</td>
+                        <td><span class="check-yes">●</span></td>
+                        <td><span class="check-yes">●</span></td>
+                        <td class="our-solution"><span class="check-yes">●</span></td>
+                    </tr>
+                    <tr>
+                        <td>지속적 학습/개선</td>
+                        <td><span class="check-no">✗</span></td>
+                        <td><span class="check-no">✗</span></td>
+                        <td class="our-solution"><span class="check-yes">●</span> 피드백 기반 튜닝</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 알고리즘 상세 -->
+        <div class="algorithm-section">
+            <div class="section-title">
+                <h2>⚙️ 핵심 알고리즘 상세</h2>
+                <p>주요 AI 알고리즘의 처리 흐름</p>
+            </div>
+
+            <div class="algorithm-grid">
+                <div class="algorithm-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🔍</div>
+                        <h4>하이브리드 RAG 검색</h4>
+                    </div>
+                    <div class="algorithm-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>쿼리 분석</strong> <span>→ 의도 파악 및 키워드 추출</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>병렬 검색</strong> <span>→ BM25 + Dense Vector 동시 실행</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>메타데이터 필터링</strong> <span>→ 지역/업종/기간 조건 적용</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>점수 융합</strong> <span>→ RRF(Reciprocal Rank Fusion)</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <strong>Cross-Encoder 리랭킹</strong> <span>→ 최종 관련도 재평가</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algorithm-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">✅</div>
+                        <h4>Answer Verifier (환각 제어)</h4>
+                    </div>
+                    <div class="algorithm-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>답변 생성</strong> <span>→ LLM이 컨텍스트 기반 답변 생성</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>사실 추출</strong> <span>→ 답변에서 핵심 정보(금액/기간/자격) 추출</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>원문 대조</strong> <span>→ 검색된 원본 문서와 일치 여부 검증</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>검증 점수 산출</strong> <span>→ NLI 기반 Entailment Score</span>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <strong>조건부 출력</strong> <span>→ 점수 미달 시 재생성/상담사 연결</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 파운데이션 모델 전략 -->
+        <div class="foundation-section">
+            <div class="section-title">
+                <h2>🤖 AI 파운데이션 모델 전략</h2>
+                <p>오픈소스 LLM 기반 도메인 특화 및 효율적 운영 체계</p>
+            </div>
+
+            <div class="foundation-grid">
+                <div class="foundation-card">
+                    <div class="foundation-icon">🔧</div>
+                    <h4>오픈소스 LLM 활용</h4>
+                    <p>한국어 성능이 검증된 오픈소스 LLM(Llama 계열 또는 국내 모델)을 기본 파운데이션으로 채택, 필요시 상용 API 보조 활용</p>
+                </div>
+                <div class="foundation-card">
+                    <div class="foundation-icon">🎯</div>
+                    <h4>도메인 어댑터 방식</h4>
+                    <p>LoRA(Low-Rank Adaptation) 경량 파인튜닝으로 범용성 유지하면서 정책 상담 도메인에 최적화된 전용 어댑터 구축</p>
+                </div>
+                <div class="foundation-card">
+                    <div class="foundation-icon">📊</div>
+                    <h4>MLOps/LLMOps 통합</h4>
+                    <p>모델 배포, 버전 관리, A/B 테스트, 성능 모니터링을 체계적으로 수행하는 통합 운영 플랫폼 구축</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI 모델 확장 방향 -->
+        <div class="expansion-section">
+            <div class="section-title">
+                <h2>🚀 AI 모델 확장 방향</h2>
+                <p>개발된 모델의 서비스 확산 및 고도화 가능성</p>
+            </div>
+
+            <div class="expansion-grid">
+                <div class="expansion-card">
+                    <h4>🏛️ 타 공공기관 확장</h4>
+                    <p>RAG 및 NLU 파이프라인의 범용성을 활용, 고용노동부, 중소벤처기업부 등 타 부처 지원 사업으로 확장 가능한 '범정부 공공 정책 통합 AI 상담' 서비스</p>
+                </div>
+                <div class="expansion-card">
+                    <h4>🌏 다국어 지원 확대</h4>
+                    <p>파운데이션 LLM의 다국어 지원 기능과 고성능 다국어 STT/TTS를 연계, 국내 거주 외국인 소상공인(중국어, 영어 등) 대상 서비스 확장</p>
+                </div>
+                <div class="expansion-card">
+                    <h4>🤝 상담사 AI 코파일럿</h4>
+                    <p>콜센터 상담사용 업무 시스템과 연동하여 실시간 대화 요약, 관련 정책 추천, 답변 스크립트 제안 기능 제공으로 상담 품질 향상</p>
+                </div>
+                <div class="expansion-card">
+                    <h4>📈 정책 기획 지원 도구</h4>
+                    <p>축적된 상담 데이터와 AI 분석 모델을 활용한 정책 수요 분석, 민원 트렌드 탐지, 정책 효과 시뮬레이션 기능으로 데이터 기반 의사결정 지원</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 기술 스택 -->
+        <div class="tech-stack">
+            <div class="section-title">
+                <h2>🛠️ 기술 스택</h2>
+                <p>핵심 기술 구성 요소</p>
+            </div>
+
+            <div class="stack-categories">
+                <div class="stack-category">
+                    <h4>🤖 AI/ML 모델</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">LLaMA</span>
+                        <span class="stack-item">LoRA</span>
+                        <span class="stack-item">BERT</span>
+                        <span class="stack-item">Cross-Encoder</span>
+                        <span class="stack-item">Sentence-BERT</span>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h4>🔍 검색 엔진</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">Elasticsearch</span>
+                        <span class="stack-item">Milvus</span>
+                        <span class="stack-item">BM25</span>
+                        <span class="stack-item">FAISS</span>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h4>🎤 음성 기술</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">Whisper (STT)</span>
+                        <span class="stack-item">VITS (TTS)</span>
+                        <span class="stack-item">WebRTC</span>
+                        <span class="stack-item">VAD</span>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h4>💾 데이터베이스</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">PostgreSQL</span>
+                        <span class="stack-item">PostGIS</span>
+                        <span class="stack-item">MongoDB</span>
+                        <span class="stack-item">Redis</span>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h4>☁️ 인프라</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">Kubernetes</span>
+                        <span class="stack-item">Docker</span>
+                        <span class="stack-item">vLLM</span>
+                        <span class="stack-item">Prometheus</span>
+                        <span class="stack-item">Grafana</span>
+                    </div>
+                </div>
+                <div class="stack-category">
+                    <h4>🔧 프레임워크</h4>
+                    <div class="stack-items">
+                        <span class="stack-item">LangChain</span>
+                        <span class="stack-item">FastAPI</span>
+                        <span class="stack-item">PyTorch</span>
+                        <span class="stack-item">HuggingFace</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

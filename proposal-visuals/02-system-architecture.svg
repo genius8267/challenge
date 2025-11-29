@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+  <defs>
+    <linearGradient id="channelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dataGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#34D399;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="opsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FBBF24;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="6" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="650" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="450" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1E293B">소상공인 AI 도우미 시스템 아키텍처</text>
+
+  <!-- User Section (Left) -->
+  <g transform="translate(30, 240)">
+    <rect x="0" y="0" width="100" height="170" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" filter="url(#shadow)"/>
+    <text x="50" y="30" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E40AF">소상공인</text>
+
+    <!-- User icons -->
+    <circle cx="50" cy="65" r="20" fill="#DBEAFE"/>
+    <text x="50" y="70" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#3B82F6">👤</text>
+    <text x="50" y="100" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1E40AF">예비창업자</text>
+
+    <circle cx="50" cy="135" r="20" fill="#DBEAFE"/>
+    <text x="50" y="140" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#3B82F6">🏪</text>
+    <text x="50" y="165" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#1E40AF">기존 사업자</text>
+  </g>
+
+  <!-- Arrows from user -->
+  <line x1="140" y1="325" x2="180" y2="325" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 1: Channel Layer -->
+  <g transform="translate(190, 70)">
+    <rect x="0" y="0" width="540" height="110" rx="12" fill="url(#channelGrad)" filter="url(#shadow)"/>
+    <text x="270" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">채널 레이어 (Channel Layer)</text>
+
+    <!-- Channel boxes -->
+    <rect x="20" y="45" width="115" height="50" rx="8" fill="rgba(255,255,255,0.25)"/>
+    <text x="77" y="65" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="white">💻</text>
+    <text x="77" y="85" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">Web UI</text>
+
+    <rect x="150" y="45" width="115" height="50" rx="8" fill="rgba(255,255,255,0.25)"/>
+    <text x="207" y="65" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="white">📱</text>
+    <text x="207" y="85" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">Mobile App</text>
+
+    <rect x="280" y="45" width="115" height="50" rx="8" fill="rgba(255,255,255,0.25)"/>
+    <text x="337" y="65" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="white">📞</text>
+    <text x="337" y="85" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">전화/IVR</text>
+
+    <rect x="410" y="45" width="115" height="50" rx="8" fill="rgba(255,255,255,0.25)"/>
+    <text x="467" y="65" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="white">🎤</text>
+    <text x="467" y="85" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">음성 (STT/TTS)</text>
+  </g>
+
+  <!-- Arrow between layers -->
+  <line x1="460" y1="185" x2="460" y2="210" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="530" y="200" font-family="Arial, sans-serif" font-size="10" fill="#64748B">자연어 질의</text>
+
+  <!-- Layer 2: AI Orchestration Layer -->
+  <g transform="translate(190, 220)">
+    <rect x="0" y="0" width="540" height="140" rx="12" fill="url(#aiGrad)" filter="url(#shadow)"/>
+    <text x="270" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">AI 오케스트레이션 레이어</text>
+
+    <!-- AI components -->
+    <rect x="15" y="45" width="120" height="80" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="75" y="70" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">LLM 에이전트</text>
+    <text x="75" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">Llama 3 기반</text>
+    <text x="75" y="105" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">도메인 튜닝</text>
+
+    <rect x="145" y="45" width="120" height="80" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="205" y="70" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">도메인 NLU</text>
+    <text x="205" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">의도 분류</text>
+    <text x="205" y="105" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">슬롯 추출</text>
+
+    <rect x="275" y="45" width="120" height="80" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="335" y="70" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">대화 관리</text>
+    <text x="335" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">컨텍스트 추적</text>
+    <text x="335" y="105" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">워크플로우</text>
+
+    <rect x="405" y="45" width="120" height="80" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="465" y="70" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">Tool-Calling</text>
+    <text x="465" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">정책 검색</text>
+    <text x="465" y="105" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">상권 분석 API</text>
+  </g>
+
+  <!-- Arrow between layers -->
+  <line x1="460" y1="365" x2="460" y2="390" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="530" y="380" font-family="Arial, sans-serif" font-size="10" fill="#64748B">RAG / API 호출</text>
+
+  <!-- Layer 3: Data & RAG Layer -->
+  <g transform="translate(190, 400)">
+    <rect x="0" y="0" width="540" height="120" rx="12" fill="url(#dataGrad)" filter="url(#shadow)"/>
+    <text x="270" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">데이터 &amp; RAG 레이어</text>
+
+    <!-- Data components -->
+    <rect x="15" y="45" width="160" height="60" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="95" y="68" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">RAG 파이프라인</text>
+    <text x="95" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">하이브리드 검색 + 리랭킹</text>
+
+    <rect x="190" y="45" width="160" height="60" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="270" y="68" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">지식 베이스</text>
+    <text x="270" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">벡터 DB + BM25 인덱스</text>
+
+    <rect x="365" y="45" width="160" height="60" rx="8" fill="rgba(255,255,255,0.2)"/>
+    <text x="445" y="68" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">상권 분석 엔진</text>
+    <text x="445" y="88" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">PostGIS / OLAP</text>
+  </g>
+
+  <!-- Layer 4: Operations Layer -->
+  <g transform="translate(190, 540)">
+    <rect x="0" y="0" width="540" height="90" rx="12" fill="url(#opsGrad)" filter="url(#shadow)"/>
+    <text x="270" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">운영/분석 레이어</text>
+
+    <!-- Ops components -->
+    <rect x="30" y="42" width="150" height="38" rx="6" fill="rgba(255,255,255,0.25)"/>
+    <text x="105" y="66" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="white">실시간 모니터링</text>
+
+    <rect x="195" y="42" width="150" height="38" rx="6" fill="rgba(255,255,255,0.25)"/>
+    <text x="270" y="66" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="white">성능 분석 대시보드</text>
+
+    <rect x="360" y="42" width="150" height="38" rx="6" fill="rgba(255,255,255,0.25)"/>
+    <text x="435" y="66" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="white">정책 수요 인사이트</text>
+  </g>
+
+  <!-- Data Sources (Right side) -->
+  <g transform="translate(760, 400)">
+    <rect x="0" y="0" width="120" height="220" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" filter="url(#shadow)"/>
+    <text x="60" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#475569">데이터 소스</text>
+
+    <rect x="10" y="40" width="100" height="35" rx="6" fill="#DBEAFE"/>
+    <text x="60" y="52" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#1E40AF">상담 매뉴얼</text>
+    <text x="60" y="66" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#3B82F6">표준 정책 정보</text>
+
+    <rect x="10" y="82" width="100" height="35" rx="6" fill="#D1FAE5"/>
+    <text x="60" y="94" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#047857">지원사업</text>
+    <text x="60" y="108" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#10B981">소상공인24</text>
+
+    <rect x="10" y="124" width="100" height="35" rx="6" fill="#FEF3C7"/>
+    <text x="60" y="136" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#92400E">상권정보</text>
+    <text x="60" y="150" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#D97706">상가업소 DB</text>
+
+    <rect x="10" y="166" width="100" height="35" rx="6" fill="#F3E8FF"/>
+    <text x="60" y="178" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#7C3AED">콜센터 로그</text>
+    <text x="60" y="192" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#A855F7">STT/요약/분류</text>
+  </g>
+
+  <!-- Arrow from data sources to data layer -->
+  <line x1="755" y1="510" x2="735" y2="480" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Result arrow to user -->
+  <g transform="translate(140, 290)">
+    <line x1="0" y1="90" x2="-10" y2="90" stroke="#10B981" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="-5" y="75" font-family="Arial, sans-serif" font-size="9" fill="#059669" transform="rotate(-90, -5, 75)">맞춤형 답변</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(30, 580)">
+    <rect x="0" y="0" width="130" height="60" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="65" y="18" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#475569">범례</text>
+    <line x1="10" y1="30" x2="30" y2="30" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="40" y="34" font-family="Arial, sans-serif" font-size="9" fill="#64748B">데이터 흐름</text>
+    <line x1="10" y1="48" x2="30" y2="48" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <text x="40" y="52" font-family="Arial, sans-serif" font-size="9" fill="#64748B">연동</text>
+  </g>
+</svg>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 알고리즘 핵심 기술 비교표</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+      color: white;
+      padding: 24px 32px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      background: #f1f5f9;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    thead th:first-child {
+      background: #8B5CF6;
+      color: white;
+    }
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.2s;
+    }
+    tbody tr:hover {
+      background: #fafafa;
+    }
+    tbody td {
+      padding: 16px 12px;
+      font-size: 13px;
+      color: #334155;
+      vertical-align: middle;
+    }
+    td:first-child {
+      background: #F5F3FF;
+      font-weight: 600;
+      color: #6D28D9;
+      text-align: center;
+    }
+    .tech-name {
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .old-method {
+      color: #94A3B8;
+      font-size: 12px;
+    }
+    .new-method {
+      color: #059669;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .improvement {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .improvement-high {
+      background: #D1FAE5;
+      color: #059669;
+    }
+    .improvement-mid {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+    .arrow-up {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 8px solid currentColor;
+      margin-right: 4px;
+    }
+    .footer {
+      background: #f8fafc;
+      padding: 20px 32px;
+      text-align: center;
+    }
+    .footer-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7C3AED;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>AI 알고리즘 핵심 기술 비교표</h1>
+      <p>본 과제 적용 기술의 차별화된 경쟁력</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 12%;">기술 영역</th>
+          <th style="width: 15%;">적용 기술</th>
+          <th style="width: 22%;">기존 방식</th>
+          <th style="width: 28%;">본 과제 적용</th>
+          <th style="width: 13%;">개선 효과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>검색</td>
+          <td class="tech-name">하이브리드 검색</td>
+          <td class="old-method">단일 검색 (BM25 또는 벡터)</td>
+          <td class="new-method">BM25 + 벡터 + RRF 결합</td>
+          <td><span class="improvement improvement-high"><span class="arrow-up"></span>누락률 40%↓</span></td>
+        </tr>
+        <tr>
+          <td>정렬</td>
+          <td class="tech-name">Cross-Encoder 리랭킹</td>
+          <td class="old-method">1차 검색 결과 그대로 사용</td>
+          <td class="new-method">문맥 적합도 재평가 (Top-K 재정렬)</td>
+          <td><span class="improvement improvement-high"><span class="arrow-up"></span>Top-1 정확도 25%↑</span></td>
+        </tr>
+        <tr>
+          <td>이해</td>
+          <td class="tech-name">도메인 특화 NLU</td>
+          <td class="old-method">범용 의도 분류 모델</td>
+          <td class="new-method">정책 도메인 튜닝 (대/중/소 분류)</td>
+          <td><span class="improvement improvement-mid">F1 Score 0.90+</span></td>
+        </tr>
+        <tr>
+          <td>추출</td>
+          <td class="tech-name">Slot Filling</td>
+          <td class="old-method">규칙 기반 엔티티 추출</td>
+          <td class="new-method">시퀀스 라벨링 모델 (BERT 기반)</td>
+          <td><span class="improvement improvement-high"><span class="arrow-up"></span>인식률 35%↑</span></td>
+        </tr>
+        <tr>
+          <td>대화</td>
+          <td class="tech-name">Tool-Calling Agent</td>
+          <td class="old-method">단순 Q&A 응답</td>
+          <td class="new-method">도구 호출 기반 복합 상담 수행</td>
+          <td><span class="improvement improvement-high"><span class="arrow-up"></span>복합 해결률 50%↑</span></td>
+        </tr>
+        <tr>
+          <td>음성</td>
+          <td class="tech-name">초저지연 STT/TTS</td>
+          <td class="old-method">배치 처리 (2-3초 지연)</td>
+          <td class="new-method">스트리밍 파이프라인 (ElevenLabs)</td>
+          <td><span class="improvement improvement-high">E2E &lt;1초</span></td>
+        </tr>
+        <tr>
+          <td>검증</td>
+          <td class="tech-name">환각 검증 모듈</td>
+          <td class="old-method">없음 (사후 확인만)</td>
+          <td class="new-method">근거 문서 대조 자동 검증</td>
+          <td><span class="improvement improvement-mid">환각률 &lt;5%</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footer">
+      <div class="footer-stats">
+        <div class="stat">
+          <div class="stat-value">7개</div>
+          <div class="stat-label">핵심 차별화 기술</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">35%+</div>
+          <div class="stat-label">평균 성능 개선율</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">&lt;1초</div>
+          <div class="stat-label">음성 응답 지연</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">95%+</div>
+          <div class="stat-label">Top-3 정확도 목표</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>성능 목표 KPI 표</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: white;
+      padding: 24px 32px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      background: #f1f5f9;
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.2s;
+    }
+    tbody tr:hover {
+      background: #fafafa;
+    }
+    tbody td {
+      padding: 16px 12px;
+      font-size: 14px;
+      color: #334155;
+      vertical-align: middle;
+    }
+    td:first-child {
+      text-align: center;
+      font-weight: 600;
+    }
+    .category-accuracy {
+      background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .category-quality {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .category-ops {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .target {
+      font-weight: 700;
+      font-size: 18px;
+      color: #1e293b;
+    }
+    .target-high {
+      color: #059669;
+    }
+    .target-good {
+      color: #0EA5E9;
+    }
+    .target-low {
+      color: #DC2626;
+    }
+    .meaning {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+    .footer {
+      background: #f8fafc;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>성능 목표 KPI 요약</h1>
+      <p>소상공인 AI 도우미 서비스 핵심 성능 지표</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">구분</th>
+          <th style="width: 25%;">핵심 성능 지표</th>
+          <th style="width: 15%;">목표 수준</th>
+          <th style="width: 30%;">의미</th>
+          <th style="width: 15%;">측정 방법</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="category-accuracy">정확도</span></td>
+          <td>정책 Q&A 정확도 (Top-1)</td>
+          <td><span class="target target-high">80%+</span></td>
+          <td>첫 번째 답변이 정답</td>
+          <td>전문가 테스트셋</td>
+        </tr>
+        <tr>
+          <td><span class="category-accuracy">정확도</span></td>
+          <td>정책 Q&A 정확도 (Top-3)</td>
+          <td><span class="target target-high">95%+</span></td>
+          <td>상위 3개 내 정답 포함</td>
+          <td>전문가 테스트셋</td>
+        </tr>
+        <tr>
+          <td><span class="category-accuracy">정확도</span></td>
+          <td>환각(Hallucination) 비율</td>
+          <td><span class="target target-low">&lt;5%</span></td>
+          <td>근거 없는 답변 최소화</td>
+          <td>수동/자동 평가</td>
+        </tr>
+        <tr>
+          <td><span class="category-accuracy">정확도</span></td>
+          <td>의도 분류 F1 Score</td>
+          <td><span class="target target-high">0.90+</span></td>
+          <td>사용자 의도 정확 파악</td>
+          <td>라벨링 데이터 평가</td>
+        </tr>
+        <tr>
+          <td><span class="category-accuracy">정확도</span></td>
+          <td>상권 통계 정확도</td>
+          <td><span class="target target-low">&lt;1%p</span></td>
+          <td>통계 오차율 최소화</td>
+          <td>DB 대비 오차 측정</td>
+        </tr>
+        <tr>
+          <td><span class="category-quality">품질</span></td>
+          <td>사용자 만족도 (유용성)</td>
+          <td><span class="target target-good">4.2/5점</span></td>
+          <td>실사용자 만족도 평가</td>
+          <td>파일럿 설문조사</td>
+        </tr>
+        <tr>
+          <td><span class="category-quality">품질</span></td>
+          <td>사용자 만족도 (재사용)</td>
+          <td><span class="target target-good">4.0/5점</span></td>
+          <td>서비스 재이용 의향</td>
+          <td>파일럿 설문조사</td>
+        </tr>
+        <tr>
+          <td><span class="category-quality">품질</span></td>
+          <td>텍스트 응답 지연 시간</td>
+          <td><span class="target target-good">&lt;2초</span></td>
+          <td>빠른 응답 제공</td>
+          <td>시스템 로그</td>
+        </tr>
+        <tr>
+          <td><span class="category-quality">품질</span></td>
+          <td>음성 응답 지연 (E2E)</td>
+          <td><span class="target target-high">&lt;1초</span></td>
+          <td>자연스러운 대화 경험</td>
+          <td>STT-LLM-TTS 측정</td>
+        </tr>
+        <tr>
+          <td><span class="category-ops">운영</span></td>
+          <td>AI 1차 해결률</td>
+          <td><span class="target target-good">40%+</span></td>
+          <td>상담사 업무 부담 경감</td>
+          <td>상담 완결 비율</td>
+        </tr>
+        <tr>
+          <td><span class="category-ops">운영</span></td>
+          <td>시스템 가용성 (SLA)</td>
+          <td><span class="target target-high">99.5%+</span></td>
+          <td>24시간 안정 운영</td>
+          <td>월별 업타임</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footer">
+      * 모든 지표는 파일럿 운영 기간 동안 측정 및 검증됩니다
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소상공인 AI 도우미 - 서비스 UI 목업</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .mockup-section {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .mockup-label {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 15px 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 웹 채팅 UI */
+        .chat-container {
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .chat-info span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .online-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            background: #f1f5f9;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .message-user {
+            align-self: flex-end;
+        }
+
+        .message-ai {
+            align-self: flex-start;
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message-user .message-bubble {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-ai .message-bubble {
+            background: white;
+            color: #334155;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            padding: 0 5px;
+        }
+
+        .policy-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .policy-card h4 {
+            color: #0369a1;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .policy-card p {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
+        .policy-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .policy-tag {
+            background: #0ea5e9;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .btn-send {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .quick-btn {
+            white-space: nowrap;
+            padding: 8px 16px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+            color: #0369a1;
+        }
+
+        /* 보이스 에이전트 UI */
+        .voice-container {
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .voice-header {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .voice-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .voice-header span {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .voice-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .voice-avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 30px;
+            position: relative;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 50px rgba(139, 92, 246, 0.6); }
+        }
+
+        .voice-waves {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: wave 1.5s ease-out infinite;
+        }
+
+        .voice-waves:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes wave {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        .voice-status {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .voice-status h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .voice-status p {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            max-width: 280px;
+            line-height: 1.5;
+        }
+
+        .voice-transcript {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .transcript-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .transcript-text {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .voice-controls {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .voice-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.2s;
+        }
+
+        .btn-end {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-mute {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .btn-keypad {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* 모바일 앱 UI */
+        .mobile-container {
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            background: #f8fafc;
+        }
+
+        .mobile-header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .mobile-logo span {
+            font-size: 24px;
+        }
+
+        .mobile-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .mobile-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .start-chat-btn {
+            background: white;
+            color: #1e40af;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: #f0f9ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 10px;
+        }
+
+        .service-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .service-card p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .recent-list {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .recent-item {
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .recent-info {
+            flex: 1;
+        }
+
+        .recent-info h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .recent-info span {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .recent-arrow {
+            color: #94a3b8;
+        }
+
+        .mobile-bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 12px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .nav-item.active {
+            color: #3b82f6;
+        }
+
+        .nav-item span:first-child {
+            font-size: 22px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .mockup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>소상공인 AI 도우미 서비스 UI</h1>
+            <p>웹 채팅, 보이스 에이전트, 모바일 앱 인터페이스 예시</p>
+        </div>
+
+        <div class="mockup-grid">
+            <!-- 웹 채팅 UI -->
+            <div class="mockup-section">
+                <div class="mockup-label">
+                    <span>💬</span> 웹 채팅 인터페이스
+                </div>
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-info">
+                            <h3>소상공인 AI 도우미</h3>
+                            <span>정책 상담 · 상권 분석 · 24시간 운영</span>
+                        </div>
+                        <div class="online-badge">
+                            <div class="online-dot"></div>
+                            온라인
+                        </div>
+                    </div>
+
+                    <div class="chat-messages">
+                        <div class="message message-ai">
+                            <div class="message-bubble">
+                                안녕하세요! 소상공인 AI 도우미입니다. 정책 자금, 지원사업, 상권 분석 등 무엇이든 물어보세요. 😊
+                            </div>
+                            <span class="message-time">오후 2:30</span>
+                        </div>
+
+                        <div class="message message-user">
+                            <div class="message-bubble">
+                                관악구에서 30대 청년이 1인 카페 창업을 준비 중인데, 자금 지원과 상권 정보를 알려주세요
+                            </div>
+                            <span class="message-time">오후 2:31</span>
+                        </div>
+
+                        <div class="message message-ai">
+                            <div class="message-bubble">
+                                관악구에서 카페 창업을 준비하시는군요! 30대 청년 예비창업자님께 맞는 정책과 상권 정보를 안내해 드릴게요.
+
+                                <div class="policy-card">
+                                    <h4>📋 추천 정책 #1</h4>
+                                    <p><strong>청년창업사관학교</strong><br>
+                                    만 39세 이하 예비창업자 대상, 최대 1억원 사업화 자금 + 창업 교육 지원</p>
+                                    <div class="policy-tags">
+                                        <span class="policy-tag">청년</span>
+                                        <span class="policy-tag">예비창업자</span>
+                                        <span class="policy-tag">교육</span>
+                                    </div>
+                                </div>
+
+                                <div class="policy-card">
+                                    <h4>📊 관악구 카페 상권 분석</h4>
+                                    <p>관악구 카페 업종 경쟁도: <strong style="color:#f59e0b;">중상</strong><br>
+                                    1km 반경 내 평균 12.3개 경쟁업체<br>
+                                    추천 입지: 봉천동, 신림동 역세권</p>
+                                </div>
+                            </div>
+                            <span class="message-time">오후 2:32</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="quick-btn">📋 신청 방법 안내</button>
+                        <button class="quick-btn">📍 다른 지역 분석</button>
+                        <button class="quick-btn">💰 추가 정책 검색</button>
+                        <button class="quick-btn">👤 상담사 연결</button>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="메시지를 입력하세요...">
+                        <button class="btn-send">➤</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보이스 에이전트 UI -->
+            <div class="mockup-section">
+                <div class="mockup-label">
+                    <span>🎤</span> 보이스 에이전트 인터페이스
+                </div>
+                <div class="voice-container">
+                    <div class="voice-header">
+                        <h3>소상공인 AI 도우미</h3>
+                        <span>음성 상담 서비스</span>
+                    </div>
+
+                    <div class="voice-main">
+                        <div class="voice-avatar">
+                            <div class="voice-waves"></div>
+                            <div class="voice-waves"></div>
+                            🤖
+                        </div>
+
+                        <div class="voice-status">
+                            <h4>상담 진행 중</h4>
+                            <p>AI가 답변을 생성하고 있습니다. 잠시만 기다려 주세요.</p>
+                        </div>
+
+                        <div class="voice-transcript">
+                            <div class="transcript-label">📝 대화 내용</div>
+                            <div class="transcript-text">
+                                <strong>고객:</strong> "소상공인 긴급 경영자금 신청 자격이 어떻게 되나요?"<br><br>
+                                <strong>AI:</strong> "소상공인 긴급 경영자금은 매출액 감소를 겪고 있는 소상공인을 대상으로..."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="voice-controls">
+                        <button class="voice-btn btn-mute">🔇</button>
+                        <button class="voice-btn btn-end">📞</button>
+                        <button class="voice-btn btn-keypad">⌨️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 모바일 앱 UI -->
+            <div class="mockup-section">
+                <div class="mockup-label">
+                    <span>📱</span> 모바일 앱 인터페이스
+                </div>
+                <div class="mobile-container">
+                    <div class="mobile-header">
+                        <div class="mobile-logo">
+                            <span>🏪</span>
+                            소상공인 AI 도우미
+                        </div>
+                        <div class="mobile-nav">
+                            <div class="nav-icon">🔔</div>
+                            <div class="nav-icon">👤</div>
+                        </div>
+                    </div>
+
+                    <div class="mobile-content">
+                        <div class="welcome-card">
+                            <h3>안녕하세요, 김소상 님!</h3>
+                            <p>오늘도 AI 도우미가 맞춤형 정책과 상권 정보를 준비했어요.</p>
+                            <button class="start-chat-btn">
+                                💬 AI 상담 시작하기
+                            </button>
+                        </div>
+
+                        <div class="section-title">주요 서비스</div>
+                        <div class="service-grid">
+                            <div class="service-card">
+                                <div class="service-icon">💰</div>
+                                <h4>정책자금</h4>
+                                <p>맞춤 자금 찾기</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">📊</div>
+                                <h4>상권분석</h4>
+                                <p>입지 정보 조회</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">📝</div>
+                                <h4>신청가이드</h4>
+                                <p>단계별 안내</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">📞</div>
+                                <h4>상담예약</h4>
+                                <p>전문가 연결</p>
+                            </div>
+                        </div>
+
+                        <div class="section-title">최근 상담 내역</div>
+                        <div class="recent-list">
+                            <div class="recent-item">
+                                <div class="recent-icon">💰</div>
+                                <div class="recent-info">
+                                    <h5>청년창업사관학교 신청 문의</h5>
+                                    <span>2024.01.15 · 답변 완료</span>
+                                </div>
+                                <span class="recent-arrow">›</span>
+                            </div>
+                            <div class="recent-item">
+                                <div class="recent-icon">📍</div>
+                                <div class="recent-info">
+                                    <h5>관악구 카페 상권 분석</h5>
+                                    <span>2024.01.14 · 답변 완료</span>
+                                </div>
+                                <span class="recent-arrow">›</span>
+                            </div>
+                            <div class="recent-item">
+                                <div class="recent-icon">📋</div>
+                                <div class="recent-info">
+                                    <h5>소상공인 확인서 발급 방법</h5>
+                                    <span>2024.01.12 · 답변 완료</span>
+                                </div>
+                                <span class="recent-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mobile-bottom-nav">
+                        <div class="nav-item active">
+                            <span>🏠</span>
+                            <span>홈</span>
+                        </div>
+                        <div class="nav-item">
+                            <span>💬</span>
+                            <span>상담</span>
+                        </div>
+                        <div class="nav-item">
+                            <span>📋</span>
+                            <span>정책</span>
+                        </div>
+                        <div class="nav-item">
+                            <span>📊</span>
+                            <span>상권</span>
+                        </div>
+                        <div class="nav-item">
+                            <span>⚙️</span>
+                            <span>설정</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

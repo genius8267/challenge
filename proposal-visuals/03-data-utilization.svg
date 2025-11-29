@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="sourceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1D4ED8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="processGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6D28D9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="storeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="useGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="450" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1E293B">데이터 통합 활용 체계</text>
+
+  <!-- Layer 1: Data Sources -->
+  <g transform="translate(50, 70)">
+    <rect x="0" y="0" width="800" height="130" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2" filter="url(#shadow)"/>
+    <text x="400" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1E40AF">데이터 원천 (Data Sources)</text>
+
+    <!-- Source boxes -->
+    <g transform="translate(20, 45)">
+      <rect x="0" y="0" width="170" height="70" rx="8" fill="url(#sourceGrad)"/>
+      <text x="85" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">콜센터 상담내역</text>
+      <text x="85" y="40" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• STT 원문</text>
+      <text x="85" y="53" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 요약/분류 데이터</text>
+      <text x="85" y="66" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• Q&amp;A 패턴</text>
+    </g>
+
+    <g transform="translate(210, 45)">
+      <rect x="0" y="0" width="170" height="70" rx="8" fill="url(#sourceGrad)"/>
+      <text x="85" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">표준 매뉴얼</text>
+      <text x="85" y="40" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 사업 개요</text>
+      <text x="85" y="53" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 지원 대상/요건</text>
+      <text x="85" y="66" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 신청 절차</text>
+    </g>
+
+    <g transform="translate(400, 45)">
+      <rect x="0" y="0" width="170" height="70" rx="8" fill="url(#sourceGrad)"/>
+      <text x="85" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">지원사업 정보</text>
+      <text x="85" y="40" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 사업명/접수기간</text>
+      <text x="85" y="53" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 지원대상/내용</text>
+      <text x="85" y="66" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 소상공인24</text>
+    </g>
+
+    <g transform="translate(590, 45)">
+      <rect x="0" y="0" width="170" height="70" rx="8" fill="url(#sourceGrad)"/>
+      <text x="85" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">상권정보</text>
+      <text x="85" y="40" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 업종코드</text>
+      <text x="85" y="53" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 주소/위경도</text>
+      <text x="85" y="66" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">• 상가업소 DB</text>
+    </g>
+  </g>
+
+  <!-- Arrows -->
+  <g>
+    <line x1="155" y1="205" x2="155" y2="245" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="345" y1="205" x2="345" y2="245" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="535" y1="205" x2="535" y2="245" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="725" y1="205" x2="725" y2="245" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Layer 2: ETL Processing -->
+  <g transform="translate(50, 250)">
+    <rect x="0" y="0" width="800" height="100" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2" filter="url(#shadow)"/>
+    <text x="400" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#6D28D9">데이터 가공 계층 (ETL Pipeline)</text>
+
+    <!-- Processing boxes -->
+    <g transform="translate(40, 42)">
+      <rect x="0" y="0" width="150" height="45" rx="8" fill="url(#processGrad)"/>
+      <text x="75" y="20" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">비식별화</text>
+      <text x="75" y="36" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">PII 마스킹</text>
+    </g>
+
+    <g transform="translate(220, 42)">
+      <rect x="0" y="0" width="150" height="45" rx="8" fill="url(#processGrad)"/>
+      <text x="75" y="20" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">청킹/구조화</text>
+      <text x="75" y="36" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">Semantic Chunking</text>
+    </g>
+
+    <g transform="translate(400, 42)">
+      <rect x="0" y="0" width="150" height="45" rx="8" fill="url(#processGrad)"/>
+      <text x="75" y="20" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">메타데이터 태깅</text>
+      <text x="75" y="36" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">정책/업종/지역 태그</text>
+    </g>
+
+    <g transform="translate(580, 42)">
+      <rect x="0" y="0" width="150" height="45" rx="8" fill="url(#processGrad)"/>
+      <text x="75" y="20" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">GIS 가공</text>
+      <text x="75" y="36" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">PostGIS 적재</text>
+    </g>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="450" y1="355" x2="450" y2="395" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Storage -->
+  <g transform="translate(50, 400)">
+    <rect x="0" y="0" width="800" height="110" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2" filter="url(#shadow)"/>
+    <text x="400" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#047857">저장 계층 (Storage Layer)</text>
+
+    <!-- Storage boxes -->
+    <g transform="translate(60, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#storeGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">벡터 스토어</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">Embedding Database</text>
+    </g>
+
+    <g transform="translate(300, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#storeGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">BM25 인덱스</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">Elasticsearch</text>
+    </g>
+
+    <g transform="translate(540, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#storeGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">OLAP Cube (GIS)</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">상권 통계 집계</text>
+    </g>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="450" y1="515" x2="450" y2="555" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Application -->
+  <g transform="translate(50, 560)">
+    <rect x="0" y="0" width="800" height="110" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" filter="url(#shadow)"/>
+    <text x="400" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#B45309">활용 계층 (Application Layer)</text>
+
+    <!-- Application boxes -->
+    <g transform="translate(60, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#useGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">RAG 검색</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">정책 지식 베이스</text>
+    </g>
+
+    <g transform="translate(300, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#useGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">NLU 모델 학습</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">의도분류/슬롯추출</text>
+    </g>
+
+    <g transform="translate(540, 42)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="url(#useGrad)"/>
+      <text x="100" y="22" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">상권 분석 API</text>
+      <text x="100" y="42" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="rgba(255,255,255,0.9)">위치 기반 통계</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소상공인 AI 도우미 - 서비스 UI</title>
+    <style>
+        /* ============================================
+           DESIGN SYSTEM TOKENS
+           ============================================ */
+        :root {
+            /* Colors - Primary (Trust Blue) */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-200: #bfdbfe;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+
+            /* Colors - Accent (Success Green) */
+            --accent-50: #f0fdf4;
+            --accent-100: #dcfce7;
+            --accent-500: #22c55e;
+            --accent-600: #16a34a;
+
+            /* Colors - Neutral */
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+
+            /* Colors - Semantic */
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #0ea5e9;
+
+            /* Spacing (8px base) */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+
+            /* Typography */
+            --text-xs: 0.75rem;    /* 12px */
+            --text-sm: 0.875rem;   /* 14px */
+            --text-base: 1rem;     /* 16px - minimum for readability */
+            --text-lg: 1.125rem;   /* 18px */
+            --text-xl: 1.25rem;    /* 20px */
+            --text-2xl: 1.5rem;    /* 24px */
+            --text-3xl: 1.875rem;  /* 30px */
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+
+            /* Radii */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+
+            /* Min touch target */
+            --touch-min: 44px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background: var(--gray-50);
+            min-height: 100vh;
+            font-size: var(--text-base);
+            line-height: 1.6;
+            color: var(--gray-800);
+        }
+
+        /* ============================================
+           TOP NAVIGATION
+           ============================================ */
+        .top-nav {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-weight: 700;
+            font-size: var(--text-lg);
+            color: var(--primary-700);
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-8);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: var(--space-2) 0;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-600);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-5);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: var(--touch-min);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            color: white;
+            padding: var(--space-12) var(--space-6);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-12);
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-6);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-500);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--space-4);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-lg);
+            color: var(--gray-300);
+            margin-bottom: var(--space-8);
+            line-height: 1.6;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: var(--space-4) var(--space-6);
+            font-size: var(--text-base);
+            min-height: 52px;
+        }
+
+        .btn-hero-primary {
+            background: white;
+            color: var(--gray-900);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: var(--space-6);
+            margin-top: var(--space-8);
+            padding-top: var(--space-6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-sm);
+            color: var(--gray-400);
+        }
+
+        .trust-logo {
+            height: 24px;
+            opacity: 0.7;
+        }
+
+        .hero-preview {
+            position: relative;
+        }
+
+        /* ============================================
+           CHAT INTERFACE - IMPROVED
+           ============================================ */
+        .chat-mockup {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            color: white;
+            padding: var(--space-5);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-header-info h3 {
+            font-size: var(--text-base);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info span {
+            font-size: var(--text-sm);
+            opacity: 0.9;
+        }
+
+        .chat-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: rgba(255,255,255,0.15);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-500);
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            height: 320px;
+            padding: var(--space-5);
+            background: var(--gray-50);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .message {
+            display: flex;
+            gap: var(--space-3);
+            max-width: 85%;
+        }
+
+        .message-ai {
+            align-self: flex-start;
+        }
+
+        .message-user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message-ai .message-avatar {
+            background: var(--primary-100);
+        }
+
+        .message-user .message-avatar {
+            background: var(--gray-200);
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .message-bubble {
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            line-height: 1.5;
+        }
+
+        .message-ai .message-bubble {
+            background: white;
+            color: var(--gray-700);
+            border-bottom-left-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message-user .message-bubble {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            border-bottom-right-radius: var(--radius-sm);
+        }
+
+        .message-time {
+            font-size: var(--text-xs);
+            color: var(--gray-400);
+            padding: 0 var(--space-1);
+        }
+
+        /* Policy Card in Chat */
+        .policy-card {
+            background: var(--primary-50);
+            border: 1px solid var(--primary-200);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin-top: var(--space-3);
+        }
+
+        .policy-card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-2);
+        }
+
+        .policy-card-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-500);
+            color: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .policy-card-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--primary-700);
+        }
+
+        .policy-card-body {
+            font-size: var(--text-sm);
+            color: var(--gray-600);
+            margin-bottom: var(--space-3);
+        }
+
+        .policy-card-body strong {
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+        .policy-tags {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .policy-tag {
+            background: var(--primary-500);
+            color: white;
+            padding: 2px var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 500;
+        }
+
+        .policy-source {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            font-size: var(--text-xs);
+            color: var(--gray-500);
+            margin-top: var(--space-2);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            max-width: fit-content;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            animation: typing-bounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing-bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+        }
+
+        .typing-text {
+            font-size: var(--text-sm);
+            color: var(--gray-500);
+        }
+
+        /* Quick Reply Chips */
+        .quick-replies {
+            padding: var(--space-4);
+            background: white;
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-4);
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: var(--touch-min);
+        }
+
+        .quick-chip:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-300);
+            color: var(--primary-700);
+        }
+
+        .quick-chip-icon {
+            font-size: 16px;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: var(--space-4);
+            background: white;
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            gap: var(--space-3);
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: var(--space-3) var(--space-5);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            outline: none;
+            transition: border-color 0.2s;
+            min-height: var(--touch-min);
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-500);
+        }
+
+        .chat-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .btn-send {
+            width: var(--touch-min);
+            height: var(--touch-min);
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============================================
+           MOCKUP SECTIONS
+           ============================================ */
+        .mockups-section {
+            padding: var(--space-12) var(--space-6);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .mockups-header {
+            text-align: center;
+            margin-bottom: var(--space-10);
+        }
+
+        .mockups-header h2 {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .mockups-header p {
+            font-size: var(--text-lg);
+            color: var(--gray-500);
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--space-8);
+        }
+
+        .mockup-section {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .mockup-label {
+            background: var(--gray-800);
+            color: white;
+            padding: var(--space-4) var(--space-5);
+            font-weight: 600;
+            font-size: var(--text-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .mockup-label-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           VOICE INTERFACE - IMPROVED
+           ============================================ */
+        .voice-container {
+            height: 560px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            color: white;
+        }
+
+        .voice-header {
+            padding: var(--space-5);
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .voice-header h3 {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .voice-header span {
+            font-size: var(--text-sm);
+            color: var(--gray-400);
+        }
+
+        .voice-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-6);
+        }
+
+        .voice-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-500), #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: var(--space-6);
+            position: relative;
+        }
+
+        .voice-waves {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: wave 2s ease-out infinite;
+        }
+
+        .voice-waves:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes wave {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+        }
+
+        /* Voice State Indicator */
+        .voice-state {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            background: rgba(255,255,255,0.1);
+            padding: var(--space-3) var(--space-5);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-5);
+        }
+
+        .voice-state-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .voice-state-listening .voice-state-icon {
+            background: var(--accent-500);
+            animation: pulse-icon 1.5s infinite;
+        }
+
+        .voice-state-thinking .voice-state-icon {
+            background: var(--warning);
+        }
+
+        .voice-state-speaking .voice-state-icon {
+            background: var(--primary-500);
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .voice-state-text {
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .voice-state-desc {
+            font-size: var(--text-xs);
+            color: var(--gray-400);
+        }
+
+        /* Compact Transcript */
+        .voice-transcript {
+            background: rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            width: 100%;
+            max-width: 340px;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .transcript-item {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+
+        .transcript-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .transcript-label {
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--gray-400);
+            min-width: 32px;
+        }
+
+        .transcript-label.ai {
+            color: var(--primary-400);
+        }
+
+        .transcript-text {
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--gray-200);
+        }
+
+        /* Voice Controls - With Labels */
+        .voice-controls {
+            padding: var(--space-5);
+            display: flex;
+            justify-content: center;
+            gap: var(--space-5);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .voice-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .voice-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .btn-mute {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .btn-end {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-keyboard {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .voice-btn-label {
+            font-size: var(--text-xs);
+            color: var(--gray-400);
+        }
+
+        .voice-mode-switch {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+            padding: var(--space-2) var(--space-4);
+            background: rgba(255,255,255,0.08);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            color: var(--gray-400);
+            cursor: pointer;
+        }
+
+        .voice-mode-switch:hover {
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        /* ============================================
+           MOBILE APP - IMPROVED
+           ============================================ */
+        .mobile-container {
+            height: 560px;
+            display: flex;
+            flex-direction: column;
+            background: var(--gray-50);
+        }
+
+        .mobile-header {
+            background: white;
+            padding: var(--space-4) var(--space-5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .mobile-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .mobile-logo-text {
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--primary-700);
+        }
+
+        .mobile-nav-icons {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .mobile-nav-icon {
+            width: var(--touch-min);
+            height: var(--touch-min);
+            background: var(--gray-100);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .mobile-content {
+            flex: 1;
+            padding: var(--space-5);
+            overflow-y: auto;
+        }
+
+        /* Welcome Card - Simplified */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            color: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .welcome-greeting {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-2);
+        }
+
+        .welcome-message {
+            font-size: var(--text-sm);
+            opacity: 0.9;
+            margin-bottom: var(--space-5);
+            line-height: 1.5;
+        }
+
+        .welcome-cta {
+            background: white;
+            color: var(--primary-700);
+            border: none;
+            padding: var(--space-4) var(--space-6);
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            min-height: var(--touch-min);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Service Tiles */
+        .section-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-4);
+        }
+
+        .service-tiles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+
+        .service-tile {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: var(--touch-min);
+        }
+
+        .service-tile:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .service-tile-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-50);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .service-tile-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .service-tile-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+        }
+
+        .service-tile-desc {
+            font-size: var(--text-xs);
+            color: var(--gray-500);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Recent History - Simplified */
+        .recent-list {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .recent-item {
+            padding: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border-bottom: 1px solid var(--gray-100);
+            cursor: pointer;
+            transition: background 0.2s;
+            min-height: var(--touch-min);
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item:hover {
+            background: var(--gray-50);
+        }
+
+        .recent-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gray-100);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .recent-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recent-title {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recent-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-xs);
+            color: var(--gray-500);
+        }
+
+        .status-pill {
+            background: var(--accent-100);
+            color: var(--accent-600);
+            padding: 2px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 500;
+        }
+
+        .recent-chevron {
+            color: var(--gray-400);
+            font-size: 18px;
+        }
+
+        /* Bottom Tab Bar */
+        .mobile-tabbar {
+            display: flex;
+            background: white;
+            border-top: 1px solid var(--gray-200);
+            padding: var(--space-2) 0;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: var(--space-2) 0;
+            cursor: pointer;
+            transition: color 0.2s;
+            min-height: var(--touch-min);
+        }
+
+        .tab-item.active {
+            color: var(--primary-600);
+        }
+
+        .tab-item:not(.active) {
+            color: var(--gray-400);
+        }
+
+        .tab-icon {
+            font-size: 22px;
+        }
+
+        .tab-label {
+            font-size: var(--text-xs);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-preview {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: var(--space-8) var(--space-4);
+            }
+
+            .hero h1 {
+                font-size: var(--text-2xl);
+            }
+
+            .mockup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mockups-section {
+                padding: var(--space-8) var(--space-4);
+            }
+
+            .hero-trust {
+                flex-wrap: wrap;
+                gap: var(--space-4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🏪</div>
+                소상공인 AI 도우미
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">서비스 소개</a></li>
+                <li><a href="#">기능</a></li>
+                <li><a href="#">요금제</a></li>
+                <li><a href="#">고객 사례</a></li>
+                <li><a href="#">도움말</a></li>
+            </ul>
+            <div class="nav-cta">
+                <button class="btn btn-secondary">로그인</button>
+                <button class="btn btn-primary">무료 체험</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    24시간 AI 상담 운영 중
+                </div>
+                <h1>
+                    내게 맞는 <span>정책·상권 정보</span>를<br>
+                    1분 안에 찾아보세요
+                </h1>
+                <p class="hero-subtitle">
+                    소상공인 지원사업 추천, 상권 분석, 정책 상담까지
+                    AI가 맞춤형으로 안내해 드립니다.
+                </p>
+                <div class="hero-ctas">
+                    <button class="btn btn-hero btn-hero-primary">
+                        💬 AI 상담 시작하기
+                    </button>
+                    <button class="btn btn-hero btn-hero-secondary">
+                        💰 지원금 찾기
+                    </button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span>🏛️</span>
+                        소상공인시장진흥공단 공식 데이터
+                    </div>
+                    <div class="trust-item">
+                        <span>🔒</span>
+                        정보보호 인증
+                    </div>
+                    <div class="trust-item">
+                        <span>👥</span>
+                        사람 상담 전환 가능
+                    </div>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <!-- Chat Preview Mockup -->
+                <div class="chat-mockup">
+                    <div class="chat-header">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-header-info">
+                            <h3>소상공인 AI 도우미</h3>
+                            <span>정책 상담 · 상권 분석</span>
+                        </div>
+                        <div class="chat-status">
+                            <div class="status-dot"></div>
+                            온라인
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message message-ai">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    안녕하세요! 정책 자금, 지원사업, 상권 분석 등 무엇이든 물어보세요.
+                                </div>
+                                <span class="message-time">오후 2:30</span>
+                            </div>
+                        </div>
+                        <div class="message message-user">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    관악구에서 카페 창업 준비 중인데, 자금 지원 알려주세요
+                                </div>
+                                <span class="message-time">오후 2:31</span>
+                            </div>
+                        </div>
+                        <div class="message message-ai">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    카페 창업을 준비하시는군요! 맞춤 정책을 안내해 드릴게요.
+                                    <div class="policy-card">
+                                        <div class="policy-card-header">
+                                            <div class="policy-card-icon">📋</div>
+                                            <span class="policy-card-title">청년창업사관학교</span>
+                                        </div>
+                                        <p class="policy-card-body">
+                                            만 39세 이하 예비창업자 대상<br>
+                                            <strong>최대 1억원</strong> 사업화 자금 + 창업 교육
+                                        </p>
+                                        <div class="policy-tags">
+                                            <span class="policy-tag">청년</span>
+                                            <span class="policy-tag">예비창업자</span>
+                                        </div>
+                                        <div class="policy-source">
+                                            📄 출처: 소상공인24 공식 데이터
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="message-time">오후 2:32</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-replies">
+                        <button class="quick-chip">
+                            <span class="quick-chip-icon">📋</span>
+                            신청 방법
+                        </button>
+                        <button class="quick-chip">
+                            <span class="quick-chip-icon">📍</span>
+                            상권 분석
+                        </button>
+                        <button class="quick-chip">
+                            <span class="quick-chip-icon">👤</span>
+                            상담사 연결
+                        </button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="메시지를 입력하세요...">
+                        <button class="btn-send">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Mockups Section -->
+    <section class="mockups-section">
+        <div class="mockups-header">
+            <h2>멀티채널 서비스 인터페이스</h2>
+            <p>웹, 음성, 모바일 어디서나 동일한 상담 경험</p>
+        </div>
+
+        <div class="mockup-grid">
+            <!-- Voice Agent -->
+            <div class="mockup-section">
+                <div class="mockup-label">
+                    <div class="mockup-label-icon">🎤</div>
+                    보이스 에이전트
+                </div>
+                <div class="voice-container">
+                    <div class="voice-header">
+                        <h3>소상공인 AI 도우미</h3>
+                        <span>음성 상담 서비스</span>
+                    </div>
+
+                    <div class="voice-main">
+                        <div class="voice-avatar">
+                            <div class="voice-waves"></div>
+                            <div class="voice-waves"></div>
+                            🤖
+                        </div>
+
+                        <div class="voice-state voice-state-thinking">
+                            <div class="voice-state-icon">💭</div>
+                            <div>
+                                <div class="voice-state-text">생각 중...</div>
+                                <div class="voice-state-desc">AI가 답변을 준비하고 있어요</div>
+                            </div>
+                        </div>
+
+                        <div class="voice-transcript">
+                            <div class="transcript-item">
+                                <span class="transcript-label">나</span>
+                                <span class="transcript-text">"소상공인 긴급 경영자금 신청 자격이 어떻게 되나요?"</span>
+                            </div>
+                            <div class="transcript-item">
+                                <span class="transcript-label ai">AI</span>
+                                <span class="transcript-text">"소상공인 긴급 경영자금은 매출액 감소를 겪고 있는 소상공인을 대상으로..."</span>
+                            </div>
+                        </div>
+
+                        <div class="voice-mode-switch">
+                            ⌨️ 텍스트로 전환하기
+                        </div>
+                    </div>
+
+                    <div class="voice-controls">
+                        <div class="voice-control">
+                            <button class="voice-btn btn-mute">🔇</button>
+                            <span class="voice-btn-label">음소거</span>
+                        </div>
+                        <div class="voice-control">
+                            <button class="voice-btn btn-end">📞</button>
+                            <span class="voice-btn-label">종료</span>
+                        </div>
+                        <div class="voice-control">
+                            <button class="voice-btn btn-keyboard">⌨️</button>
+                            <span class="voice-btn-label">키보드</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile App -->
+            <div class="mockup-section">
+                <div class="mockup-label">
+                    <div class="mockup-label-icon">📱</div>
+                    모바일 앱
+                </div>
+                <div class="mobile-container">
+                    <div class="mobile-header">
+                        <div class="mobile-logo">
+                            <div class="mobile-logo-icon">🏪</div>
+                            <span class="mobile-logo-text">AI 도우미</span>
+                        </div>
+                        <div class="mobile-nav-icons">
+                            <div class="mobile-nav-icon">🔔</div>
+                            <div class="mobile-nav-icon">👤</div>
+                        </div>
+                    </div>
+
+                    <div class="mobile-content">
+                        <div class="welcome-card">
+                            <div class="welcome-greeting">안녕하세요, 김소상 님!</div>
+                            <p class="welcome-message">
+                                맞춤형 정책과 상권 정보를 AI가 빠르게 찾아드려요.
+                            </p>
+                            <button class="welcome-cta">
+                                💬 AI 상담 시작하기
+                            </button>
+                        </div>
+
+                        <div class="section-label">주요 서비스</div>
+                        <div class="service-tiles">
+                            <div class="service-tile">
+                                <div class="service-tile-icon">💰</div>
+                                <div class="service-tile-content">
+                                    <div class="service-tile-title">정책자금</div>
+                                    <div class="service-tile-desc">맞춤 자금 찾기</div>
+                                </div>
+                            </div>
+                            <div class="service-tile">
+                                <div class="service-tile-icon">📊</div>
+                                <div class="service-tile-content">
+                                    <div class="service-tile-title">상권분석</div>
+                                    <div class="service-tile-desc">입지 정보 조회</div>
+                                </div>
+                            </div>
+                            <div class="service-tile">
+                                <div class="service-tile-icon">📝</div>
+                                <div class="service-tile-content">
+                                    <div class="service-tile-title">신청가이드</div>
+                                    <div class="service-tile-desc">단계별 안내</div>
+                                </div>
+                            </div>
+                            <div class="service-tile">
+                                <div class="service-tile-icon">📞</div>
+                                <div class="service-tile-content">
+                                    <div class="service-tile-title">상담예약</div>
+                                    <div class="service-tile-desc">전문가 연결</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-label">최근 상담</div>
+                        <div class="recent-list">
+                            <div class="recent-item">
+                                <div class="recent-icon">💰</div>
+                                <div class="recent-content">
+                                    <div class="recent-title">청년창업사관학교 신청 문의</div>
+                                    <div class="recent-meta">
+                                        <span>2024.01.15</span>
+                                        <span class="status-pill">답변 완료</span>
+                                    </div>
+                                </div>
+                                <span class="recent-chevron">›</span>
+                            </div>
+                            <div class="recent-item">
+                                <div class="recent-icon">📍</div>
+                                <div class="recent-content">
+                                    <div class="recent-title">관악구 카페 상권 분석</div>
+                                    <div class="recent-meta">
+                                        <span>2024.01.14</span>
+                                        <span class="status-pill">답변 완료</span>
+                                    </div>
+                                </div>
+                                <span class="recent-chevron">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mobile-tabbar">
+                        <div class="tab-item active">
+                            <span class="tab-icon">🏠</span>
+                            <span class="tab-label">홈</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">💬</span>
+                            <span class="tab-label">상담</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📋</span>
+                            <span class="tab-label">정책</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📊</span>
+                            <span class="tab-label">상권</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">⚙️</span>
+                            <span class="tab-label">설정</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

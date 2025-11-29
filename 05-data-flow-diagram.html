@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소상공인 AI 도우미 - 데이터 활용 흐름도</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        /* 데이터 소스 섹션 */
+        .data-sources {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .source-group {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .source-group::before {
+            content: '';
+            display: block;
+            height: 4px;
+            margin: -30px -30px 25px -30px;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .source-internal::before { background: linear-gradient(90deg, #22c55e, #16a34a); }
+        .source-external::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+        .source-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .source-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .source-internal .source-icon { background: rgba(34, 197, 94, 0.2); }
+        .source-external .source-icon { background: rgba(245, 158, 11, 0.2); }
+
+        .source-title h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .source-title span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .data-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .data-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid;
+        }
+
+        .source-internal .data-card { border-left-color: #22c55e; }
+        .source-external .data-card { border-left-color: #f59e0b; }
+
+        .data-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .data-card p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .priority-badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .priority-1 { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .priority-2 { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .priority-3 { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+
+        /* 데이터 처리 파이프라인 */
+        .pipeline-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        .pipeline-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 20px;
+        }
+
+        .pipeline-stage {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .stage-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stage-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 15px;
+        }
+
+        .stage-1 .stage-icon { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .stage-2 .stage-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .stage-3 .stage-icon { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .stage-4 .stage-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+        .stage-header h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 5px;
+        }
+
+        .stage-header span {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .stage-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stage-task {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stage-task::before {
+            content: '→';
+            font-size: 0.75rem;
+            opacity: 0.5;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        /* 데이터 활용 매트릭스 */
+        .matrix-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .matrix-table th {
+            background: rgba(15, 23, 42, 0.5);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .matrix-table td {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        .matrix-table tr:hover td {
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .data-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .type-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .usage-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .usage-tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tag-nlu { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+        .tag-rag { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .tag-recommend { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .tag-analytics { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+
+        /* 가중치 전략 */
+        .weight-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .weight-levels {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .weight-level {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-left: 5px solid;
+        }
+
+        .level-1 { border-left-color: #ef4444; }
+        .level-2 { border-left-color: #3b82f6; }
+        .level-3 { border-left-color: #94a3b8; }
+
+        .level-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .level-1 .level-badge { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .level-2 .level-badge { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .level-3 .level-badge { background: linear-gradient(135deg, #64748b, #475569); }
+
+        .level-badge span:first-child {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .level-badge span:last-child {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .level-content {
+            flex: 1;
+        }
+
+        .level-content h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .level-content p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .level-data {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .level-data-item {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        /* RAG 흐름도 */
+        .rag-flow {
+            margin-top: 50px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .rag-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .rag-step {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .rag-step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .rag-step:nth-child(1) .rag-step-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .rag-step:nth-child(3) .rag-step-icon { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .rag-step:nth-child(5) .rag-step-icon { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .rag-step:nth-child(7) .rag-step-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .rag-step:nth-child(9) .rag-step-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+        .rag-step h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 5px;
+        }
+
+        .rag-step p {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .rag-arrow {
+            font-size: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 1024px) {
+            .data-sources {
+                grid-template-columns: 1fr;
+            }
+
+            .pipeline-flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .weight-level {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .rag-diagram {
+                flex-direction: column;
+            }
+
+            .rag-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>데이터 활용 흐름도</h1>
+            <p>기관 제공 데이터 및 외부 데이터의 가공·활용 체계</p>
+        </div>
+
+        <!-- 데이터 소스 -->
+        <div class="data-sources">
+            <div class="source-group source-internal">
+                <div class="source-header">
+                    <div class="source-icon">🏛️</div>
+                    <div class="source-title">
+                        <h3>기관 제공 데이터</h3>
+                        <span>소상공인시장진흥공단</span>
+                    </div>
+                </div>
+                <div class="data-cards">
+                    <div class="data-card">
+                        <h4>📞 콜센터 상담내역 <span class="priority-badge priority-2">가중치 2순위</span></h4>
+                        <p>STT 원문 및 요약/분류 데이터 → NLU 모델 학습, 정책 추천 모델 학습, 유사 사례 검색에 활용</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>📚 표준 상담 매뉴얼 <span class="priority-badge priority-1">가중치 1순위</span></h4>
+                        <p>정책 상담의 정답 기준(Ground Truth) → RAG 핵심 코퍼스로 최우선 활용</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>📋 정책지원 사업 정보 <span class="priority-badge priority-1">가중치 1순위</span></h4>
+                        <p>구조화 DB + 벡터 인덱스 → 정책 추천 엔진의 필터링 및 검색 기준</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>🏪 상가업소/상권 데이터 <span class="priority-badge priority-2">가중치 2순위</span></h4>
+                        <p>지역/업종별 통계 → 상권 분석 엔진 구현, 입지 컨설팅 서비스 제공</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="source-group source-external">
+                <div class="source-header">
+                    <div class="source-icon">🌐</div>
+                    <div class="source-title">
+                        <h3>외부 데이터</h3>
+                        <span>공공 및 민간 데이터</span>
+                    </div>
+                </div>
+                <div class="data-cards">
+                    <div class="data-card">
+                        <h4>⚖️ 법령 및 지침 <span class="priority-badge priority-3">가중치 3순위</span></h4>
+                        <p>국가법령정보센터 → 소상공인 관련 법령, 시행령, 고시 인덱싱</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>💰 세무/노무 공공 자료 <span class="priority-badge priority-3">가중치 3순위</span></h4>
+                        <p>국세청, 고용노동부 FAQ → 기본 경영, 노무, 세무 상담 지원</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>📊 상권/경제 데이터 <span class="priority-badge priority-3">가중치 3순위</span></h4>
+                        <p>통계청, 지자체 → 인구/유동인구 데이터로 상권 분석 보강</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 데이터 처리 파이프라인 -->
+        <div class="pipeline-section">
+            <div class="section-title">
+                <h2>🔄 데이터 처리 파이프라인</h2>
+                <p>원시 데이터에서 AI 서비스까지의 가공 프로세스</p>
+            </div>
+
+            <div class="pipeline-flow">
+                <div class="pipeline-stage stage-1">
+                    <div class="stage-header">
+                        <div class="stage-icon">📥</div>
+                        <h4>수집 및 정제</h4>
+                        <span>Data Collection</span>
+                    </div>
+                    <div class="stage-tasks">
+                        <div class="stage-task">STT 오탈자 보정</div>
+                        <div class="stage-task">구어체 정규화</div>
+                        <div class="stage-task">PII 마스킹</div>
+                        <div class="stage-task">데이터 품질 검증</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="pipeline-stage stage-2">
+                    <div class="stage-header">
+                        <div class="stage-icon">⚙️</div>
+                        <h4>구조화 및 변환</h4>
+                        <span>Transformation</span>
+                    </div>
+                    <div class="stage-tasks">
+                        <div class="stage-task">문서 파싱 (PDF, Excel)</div>
+                        <div class="stage-task">논리적 섹션 청킹</div>
+                        <div class="stage-task">메타데이터 추출</div>
+                        <div class="stage-task">Q-A 쌍 구조화</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="pipeline-stage stage-3">
+                    <div class="stage-header">
+                        <div class="stage-icon">💾</div>
+                        <h4>인덱싱</h4>
+                        <span>Indexing</span>
+                    </div>
+                    <div class="stage-tasks">
+                        <div class="stage-task">텍스트 임베딩 생성</div>
+                        <div class="stage-task">벡터 DB 저장</div>
+                        <div class="stage-task">BM25 인덱스 구축</div>
+                        <div class="stage-task">구조화 DB 로드</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="pipeline-stage stage-4">
+                    <div class="stage-header">
+                        <div class="stage-icon">🤖</div>
+                        <h4>AI 모델 적용</h4>
+                        <span>AI Application</span>
+                    </div>
+                    <div class="stage-tasks">
+                        <div class="stage-task">RAG 검색 및 생성</div>
+                        <div class="stage-task">NLU 인텐트 분류</div>
+                        <div class="stage-task">정책 추천 랭킹</div>
+                        <div class="stage-task">상권 통계 분석</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 데이터 활용 매트릭스 -->
+        <div class="matrix-section">
+            <div class="section-title">
+                <h2>📊 데이터별 활용 매트릭스</h2>
+                <p>각 데이터 소스의 정제 방안 및 AI 모델 적용처</p>
+            </div>
+
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">데이터 소스</th>
+                        <th style="width: 35%;">정제 및 가공 방안</th>
+                        <th style="width: 30%;">AI 모델 적용</th>
+                        <th style="width: 15%;">활용 용도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="data-type">
+                                <div class="type-icon" style="background: rgba(34, 197, 94, 0.2);">📞</div>
+                                <span>콜센터 상담내역</span>
+                            </div>
+                        </td>
+                        <td>STT 전처리, 도메인 사전 기반 보정, PII 마스킹, Q-A-정책 쌍 구조화</td>
+                        <td>
+                            <div class="usage-tags">
+                                <span class="usage-tag tag-nlu">NLU 학습</span>
+                                <span class="usage-tag tag-recommend">정책 추천</span>
+                                <span class="usage-tag tag-rag">RAG 보조</span>
+                            </div>
+                        </td>
+                        <td>학습 데이터</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="data-type">
+                                <div class="type-icon" style="background: rgba(239, 68, 68, 0.2);">📚</div>
+                                <span>표준 상담 매뉴얼</span>
+                            </div>
+                        </td>
+                        <td>문서 파싱, 논리적 섹션 단위 청킹, 필수 안내 항목 추출</td>
+                        <td>
+                            <div class="usage-tags">
+                                <span class="usage-tag tag-rag">RAG 핵심</span>
+                            </div>
+                        </td>
+                        <td>정답 기준</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="data-type">
+                                <div class="type-icon" style="background: rgba(59, 130, 246, 0.2);">📋</div>
+                                <span>정책지원 사업 정보</span>
+                            </div>
+                        </td>
+                        <td>데이터 정규화, 중복 제거, 메타데이터(지역, 업종, 기간) 태깅</td>
+                        <td>
+                            <div class="usage-tags">
+                                <span class="usage-tag tag-recommend">정책 추천</span>
+                                <span class="usage-tag tag-rag">RAG 인덱싱</span>
+                            </div>
+                        </td>
+                        <td>추천 DB</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="data-type">
+                                <div class="type-icon" style="background: rgba(168, 85, 247, 0.2);">🏪</div>
+                                <span>상가업소 데이터</span>
+                            </div>
+                        </td>
+                        <td>행정동/반경 기준 집계, 업종 코드 표준화, 통계 사전 생성</td>
+                        <td>
+                            <div class="usage-tags">
+                                <span class="usage-tag tag-analytics">상권 분석</span>
+                            </div>
+                        </td>
+                        <td>통계 API</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="data-type">
+                                <div class="type-icon" style="background: rgba(245, 158, 11, 0.2);">⚖️</div>
+                                <span>법령/세무/노무 자료</span>
+                            </div>
+                        </td>
+                        <td>조문 단위 청킹, 정책 사업과 근거 법령 매핑, FAQ 구조화</td>
+                        <td>
+                            <div class="usage-tags">
+                                <span class="usage-tag tag-rag">RAG 보조</span>
+                            </div>
+                        </td>
+                        <td>참고 지식</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RAG 검색 흐름 -->
+        <div class="rag-flow">
+            <div class="section-title">
+                <h2>🔍 RAG 하이브리드 검색 흐름</h2>
+                <p>질의 처리부터 답변 생성까지의 검색-증강-생성 파이프라인</p>
+            </div>
+
+            <div class="rag-diagram">
+                <div class="rag-step">
+                    <div class="rag-step-icon">💬</div>
+                    <h5>사용자 질의</h5>
+                    <p>자연어 질문 입력</p>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-step">
+                    <div class="rag-step-icon">🔎</div>
+                    <h5>하이브리드 검색</h5>
+                    <p>BM25 + 벡터 검색</p>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-step">
+                    <div class="rag-step-icon">📊</div>
+                    <h5>리랭킹</h5>
+                    <p>Cross-Encoder 재평가</p>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-step">
+                    <div class="rag-step-icon">🤖</div>
+                    <h5>LLM 생성</h5>
+                    <p>컨텍스트 기반 답변</p>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-step">
+                    <div class="rag-step-icon">✅</div>
+                    <h5>검증 및 응답</h5>
+                    <p>Verifier 검증 후 출력</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 가중치 전략 -->
+        <div class="weight-section">
+            <div class="section-title">
+                <h2>⚖️ 데이터 가중치 전략</h2>
+                <p>RAG 리랭킹 및 신뢰도 관리를 위한 우선순위 체계</p>
+            </div>
+
+            <div class="weight-levels">
+                <div class="weight-level level-1">
+                    <div class="level-badge">
+                        <span>1</span>
+                        <span>순위</span>
+                    </div>
+                    <div class="level-content">
+                        <h4>최우선 신뢰 (Primary Source)</h4>
+                        <p>사실성과 정확도가 가장 중요한 핵심 데이터. RAG 리랭킹에서 가장 높은 가중치 부여. LLM 답변 생성 시 정답의 기준으로 활용.</p>
+                        <div class="level-data">
+                            <span class="level-data-item">📚 표준 상담 매뉴얼</span>
+                            <span class="level-data-item">📋 정책지원 사업 정보</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weight-level level-2">
+                    <div class="level-badge">
+                        <span>2</span>
+                        <span>순위</span>
+                    </div>
+                    <div class="level-content">
+                        <h4>상황 학습 및 보조 근거 (Supporting Source)</h4>
+                        <p>실제 질문 표현 학습 및 상담 흐름 설계에 주로 사용. RAG에서는 유사 사례 검색 등 보조적인 근거로 활용.</p>
+                        <div class="level-data">
+                            <span class="level-data-item">📞 콜센터 상담내역</span>
+                            <span class="level-data-item">🏪 상가업소 데이터</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weight-level level-3">
+                    <div class="level-badge">
+                        <span>3</span>
+                        <span>순위</span>
+                    </div>
+                    <div class="level-content">
+                        <h4>참고 및 보완 (Reference Source)</h4>
+                        <p>상담 범위 확장을 위한 참고 자료. 공단 데이터와 충돌 시 공단 데이터 우선. 법률/세무 해석은 참고 수준으로 제한.</p>
+                        <div class="level-data">
+                            <span class="level-data-item">⚖️ 법령 및 지침</span>
+                            <span class="level-data-item">💰 세무/노무 자료</span>
+                            <span class="level-data-item">📊 외부 경제 데이터</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

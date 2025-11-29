@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소상공인 AI 도우미 - 시스템 아키텍처</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .layer {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .layer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .layer-channel::before { background: linear-gradient(90deg, #22c55e, #16a34a); }
+        .layer-orchestration::before { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .layer-core::before { background: linear-gradient(90deg, #a855f7, #7c3aed); }
+        .layer-data::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+        .layer-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .layer-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .layer-channel .layer-icon { background: rgba(34, 197, 94, 0.2); }
+        .layer-orchestration .layer-icon { background: rgba(59, 130, 246, 0.2); }
+        .layer-core .layer-icon { background: rgba(168, 85, 247, 0.2); }
+        .layer-data .layer-icon { background: rgba(245, 158, 11, 0.2); }
+
+        .layer-title h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .layer-title span {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .component {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            transform: translateY(-5px);
+            border-color: rgba(148, 163, 184, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .component h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+
+        .component p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .component-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .layer-channel .component-icon { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .layer-orchestration .component-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .layer-core .component-icon { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+        .layer-data .component-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+        .flow-arrows {
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+
+        .flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .arrow-line {
+            width: 3px;
+            height: 30px;
+            background: linear-gradient(180deg, #60a5fa, #a78bfa);
+            border-radius: 2px;
+        }
+
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #a78bfa;
+        }
+
+        .arrow-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tech-badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .legend {
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .legend h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-text {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .components {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>소상공인 AI 도우미 시스템 아키텍처</h1>
+            <p>LLM 기반 멀티채널 정책 상담 및 상권 분석 서비스</p>
+        </div>
+
+        <div class="architecture">
+            <!-- 채널 레이어 -->
+            <div class="layer layer-channel">
+                <div class="layer-title">
+                    <div class="layer-icon">📱</div>
+                    <div>
+                        <h2>채널 레이어</h2>
+                        <span>Channel Layer - 사용자 접점</span>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">💬</div>
+                        <h3>웹/모바일 채팅 UI</h3>
+                        <p>반응형 웹 인터페이스와 모바일 앱을 통한 텍스트 기반 대화형 상담</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">WebSocket</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🎤</div>
+                        <h3>전화/음성 인터페이스</h3>
+                        <p>콜센터 연동 및 웹 보이스봇을 통한 실시간 음성 상담</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">STT/TTS</span>
+                            <span class="tech-badge">WebRTC</span>
+                            <span class="tech-badge">SIP</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🔗</div>
+                        <h3>외부 연동 API</h3>
+                        <p>타 시스템 연계를 위한 RESTful API 및 웹훅 지원</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">REST API</span>
+                            <span class="tech-badge">Webhook</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrows">
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                    <div class="arrow-label">요청/응답</div>
+                </div>
+            </div>
+
+            <!-- 에이전트 오케스트레이션 레이어 -->
+            <div class="layer layer-orchestration">
+                <div class="layer-title">
+                    <div class="layer-icon">🧠</div>
+                    <div>
+                        <h2>에이전트 오케스트레이션 레이어</h2>
+                        <span>Agent Orchestration - 대화 흐름 관리</span>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">📋</div>
+                        <h3>대화/세션 관리자</h3>
+                        <p>사용자 세션 및 대화 컨텍스트 관리, 멀티턴 대화 지원</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Redis</span>
+                            <span class="tech-badge">Session State</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🎯</div>
+                        <h3>NLU 모듈</h3>
+                        <p>인텐트 분류, 슬롯 추출, 복합 의도 파악</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">BERT</span>
+                            <span class="tech-badge">Intent Classification</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🔀</div>
+                        <h3>툴 라우터</h3>
+                        <p>사용자 의도에 따른 적절한 도구(API) 호출 결정</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Function Calling</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🛡️</div>
+                        <h3>안전/가드레일 필터</h3>
+                        <p>유해 콘텐츠 차단, 답변 품질 보장, 개인정보 마스킹</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Content Filter</span>
+                            <span class="tech-badge">PII Redaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrows">
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                    <div class="arrow-label">처리 요청</div>
+                </div>
+            </div>
+
+            <!-- 코어 LLM & RAG 백엔드 -->
+            <div class="layer layer-core">
+                <div class="layer-title">
+                    <div class="layer-icon">⚡</div>
+                    <div>
+                        <h2>코어 LLM & RAG 백엔드</h2>
+                        <span>Core AI Engine - 지능형 처리 엔진</span>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">🤖</div>
+                        <h3>LLM (도메인 튜닝)</h3>
+                        <p>소상공인 정책 도메인에 최적화된 대규모 언어 모델</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">LLaMA</span>
+                            <span class="tech-badge">LoRA</span>
+                            <span class="tech-badge">vLLM</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🔍</div>
+                        <h3>RAG 검색 서비스</h3>
+                        <p>하이브리드 검색(BM25+Vector) 및 Cross-Encoder 리랭킹</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Elasticsearch</span>
+                            <span class="tech-badge">Milvus</span>
+                            <span class="tech-badge">Re-ranking</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">✅</div>
+                        <h3>답변 검증기 (Verifier)</h3>
+                        <p>환각 최소화를 위한 사실 검증 및 출처 확인</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Fact Check</span>
+                            <span class="tech-badge">Citation</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">📊</div>
+                        <h3>정책 추천 엔진</h3>
+                        <p>사용자 조건 기반 맞춤형 정책 추천</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Learning to Rank</span>
+                            <span class="tech-badge">Personalization</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">📍</div>
+                        <h3>상권 분석 엔진</h3>
+                        <p>지역/업종별 경쟁도, 입지 분석 통계 제공</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">GIS</span>
+                            <span class="tech-badge">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrows">
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-head"></div>
+                    <div class="arrow-label">데이터 조회</div>
+                </div>
+            </div>
+
+            <!-- 데이터 레이어 -->
+            <div class="layer layer-data">
+                <div class="layer-title">
+                    <div class="layer-icon">💾</div>
+                    <div>
+                        <h2>데이터 레이어</h2>
+                        <span>Data Layer - 지식 저장소</span>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">📁</div>
+                        <h3>정책/사업 DB</h3>
+                        <p>소상공인 지원사업 정보, 자격요건, 신청방법 등 구조화 데이터</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">Structured</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">🏪</div>
+                        <h3>상가업소 DB</h3>
+                        <p>전국 상가업소 현황, 업종별/지역별 통계 데이터</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">PostGIS</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">📚</div>
+                        <h3>벡터 DB (문서)</h3>
+                        <p>표준 매뉴얼, 상담 이력, 법령 등 비정형 문서 임베딩</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Milvus</span>
+                            <span class="tech-badge">Embedding</span>
+                        </div>
+                    </div>
+                    <div class="component">
+                        <div class="component-icon">📝</div>
+                        <h3>상담 로그 DB</h3>
+                        <p>대화 이력, 피드백, 모델 개선용 데이터 저장</p>
+                        <div class="tech-badges">
+                            <span class="tech-badge">MongoDB</span>
+                            <span class="tech-badge">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 범례 -->
+        <div class="legend">
+            <h3>🎨 범례 (Legend)</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #22c55e, #16a34a);"></div>
+                    <span class="legend-text">채널 레이어 - 사용자 접점</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #3b82f6, #2563eb);"></div>
+                    <span class="legend-text">오케스트레이션 - 대화 관리</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></div>
+                    <span class="legend-text">코어 AI 엔진 - LLM & RAG</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #f59e0b, #d97706);"></div>
+                    <span class="legend-text">데이터 레이어 - 지식 저장소</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

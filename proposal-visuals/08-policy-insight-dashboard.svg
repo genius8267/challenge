@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E293B;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F8FAFC;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blueBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#34D399;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="purpleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FBBF24;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.1"/>
+    </filter>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#F1F5F9"/>
+
+  <!-- Dashboard Header -->
+  <rect x="0" y="0" width="900" height="70" fill="url(#headerGrad)"/>
+  <text x="30" y="42" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">소상공인 정책 수요 인사이트 대시보드</text>
+  <text x="30" y="58" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8">역제안 과제 | 실시간 정책 수요 분석 및 사각지대 탐지</text>
+
+  <!-- Status indicators -->
+  <g transform="translate(700, 25)">
+    <circle cx="0" cy="15" r="6" fill="#10B981"/>
+    <text x="15" y="19" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8">실시간 업데이트</text>
+    <text x="130" y="19" font-family="Arial, sans-serif" font-size="11" fill="#64748B">2024.11.29</text>
+  </g>
+
+  <!-- Card 1: Policy Demand Trend -->
+  <g transform="translate(20, 90)">
+    <rect x="0" y="0" width="420" height="260" rx="12" fill="url(#cardGrad)" filter="url(#cardShadow)"/>
+    <text x="20" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">정책 수요 트렌드</text>
+    <text x="20" y="48" font-family="Arial, sans-serif" font-size="10" fill="#64748B">주요 이슈 키워드 발생 빈도 (최근 30일)</text>
+
+    <!-- Bar chart -->
+    <g transform="translate(20, 70)">
+      <!-- Bar 1 -->
+      <text x="0" y="12" font-family="Arial, sans-serif" font-size="10" fill="#475569">정책자금</text>
+      <rect x="80" y="0" width="280" height="18" rx="4" fill="url(#blueBar)"/>
+      <text x="370" y="13" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#3B82F6">2,847건</text>
+
+      <!-- Bar 2 -->
+      <text x="0" y="42" font-family="Arial, sans-serif" font-size="10" fill="#475569">디지털전환</text>
+      <rect x="80" y="30" width="220" height="18" rx="4" fill="url(#greenBar)"/>
+      <text x="310" y="43" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#10B981">2,156건</text>
+
+      <!-- Bar 3 -->
+      <text x="0" y="72" font-family="Arial, sans-serif" font-size="10" fill="#475569">임대료지원</text>
+      <rect x="80" y="60" width="180" height="18" rx="4" fill="url(#purpleBar)"/>
+      <text x="270" y="73" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#8B5CF6">1,823건</text>
+
+      <!-- Bar 4 -->
+      <text x="0" y="102" font-family="Arial, sans-serif" font-size="10" fill="#475569">인건비부담</text>
+      <rect x="80" y="90" width="150" height="18" rx="4" fill="url(#orangeBar)"/>
+      <text x="240" y="103" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#F59E0B">1,542건</text>
+
+      <!-- Bar 5 -->
+      <text x="0" y="132" font-family="Arial, sans-serif" font-size="10" fill="#475569">창업지원</text>
+      <rect x="80" y="120" width="120" height="18" rx="4" fill="#94A3B8"/>
+      <text x="210" y="133" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748B">1,234건</text>
+    </g>
+
+    <!-- Trend indicator -->
+    <g transform="translate(20, 220)">
+      <rect x="0" y="0" width="380" height="30" rx="6" fill="#ECFDF5"/>
+      <text x="10" y="20" font-family="Arial, sans-serif" font-size="11" fill="#059669">전월 대비 "디지털전환" 문의 +45% 급증</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Regional Heatmap -->
+  <g transform="translate(460, 90)">
+    <rect x="0" y="0" width="420" height="260" rx="12" fill="url(#cardGrad)" filter="url(#cardShadow)"/>
+    <text x="20" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">지역별 수요 히트맵</text>
+    <text x="20" y="48" font-family="Arial, sans-serif" font-size="10" fill="#64748B">권역별 정책 문의 집중도</text>
+
+    <!-- Simple map representation -->
+    <g transform="translate(30, 70)">
+      <!-- Map regions (simplified Korea map) -->
+      <ellipse cx="180" cy="45" rx="60" ry="35" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+      <text x="180" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#DC2626">수도권</text>
+      <text x="180" y="55" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#EF4444">높음</text>
+
+      <ellipse cx="120" cy="100" rx="45" ry="30" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="120" y="95" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#B45309">충청권</text>
+      <text x="120" y="108" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#D97706">중간</text>
+
+      <ellipse cx="240" cy="110" rx="50" ry="35" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+      <text x="240" y="105" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#DC2626">영남권</text>
+      <text x="240" y="118" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#EF4444">높음</text>
+
+      <ellipse cx="80" cy="140" rx="40" ry="25" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+      <text x="80" y="137" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#1E40AF">호남권</text>
+      <text x="80" y="150" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#3B82F6">낮음</text>
+
+      <!-- Legend -->
+      <g transform="translate(280, 50)">
+        <rect x="0" y="0" width="100" height="90" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="50" y="18" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#475569">수요 집중도</text>
+        <circle cx="20" cy="38" r="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+        <text x="35" y="42" font-family="Arial, sans-serif" font-size="8" fill="#64748B">높음</text>
+        <circle cx="20" cy="56" r="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+        <text x="35" y="60" font-family="Arial, sans-serif" font-size="8" fill="#64748B">중간</text>
+        <circle cx="20" cy="74" r="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+        <text x="35" y="78" font-family="Arial, sans-serif" font-size="8" fill="#64748B">낮음</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Card 3: Policy Blind Spots -->
+  <g transform="translate(20, 370)">
+    <rect x="0" y="0" width="420" height="200" rx="12" fill="url(#cardGrad)" filter="url(#cardShadow)"/>
+    <rect x="0" y="0" width="420" height="50" rx="12" fill="#FEF2F2"/>
+    <rect x="0" y="38" width="420" height="12" fill="#FEF2F2"/>
+    <text x="20" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#DC2626">정책 사각지대 탐지</text>
+    <text x="310" y="30" font-family="Arial, sans-serif" font-size="10" fill="#EF4444">3건 감지됨</text>
+
+    <!-- Alerts -->
+    <g transform="translate(20, 65)">
+      <rect x="0" y="0" width="380" height="38" rx="6" fill="white" stroke="#FCA5A5" stroke-width="1"/>
+      <circle cx="18" cy="19" r="10" fill="#FEE2E2"/>
+      <text x="18" y="23" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#DC2626">!</text>
+      <text x="40" y="16" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">음식점업 디지털전환</text>
+      <text x="40" y="30" font-family="Arial, sans-serif" font-size="9" fill="#64748B">문의 多 (1,234건) / 관련 지원사업 無</text>
+    </g>
+
+    <g transform="translate(20, 110)">
+      <rect x="0" y="0" width="380" height="38" rx="6" fill="white" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="18" cy="19" r="10" fill="#FEF3C7"/>
+      <text x="18" y="23" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#B45309">!</text>
+      <text x="40" y="16" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">청년창업 임대료 지원</text>
+      <text x="40" y="30" font-family="Arial, sans-serif" font-size="9" fill="#64748B">수요 급증 (전월 +78%) / 예산 소진 임박</text>
+    </g>
+
+    <g transform="translate(20, 155)">
+      <rect x="0" y="0" width="380" height="38" rx="6" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="18" cy="19" r="10" fill="#F1F5F9"/>
+      <text x="18" y="23" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#64748B">i</text>
+      <text x="40" y="16" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">제조업 스마트공장</text>
+      <text x="40" y="30" font-family="Arial, sans-serif" font-size="9" fill="#64748B">점포 수 多 / 문의 적음 (홍보 강화 필요)</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Policy Effectiveness -->
+  <g transform="translate(460, 370)">
+    <rect x="0" y="0" width="420" height="200" rx="12" fill="url(#cardGrad)" filter="url(#cardShadow)"/>
+    <text x="20" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">정책 효과 모니터링</text>
+    <text x="20" y="48" font-family="Arial, sans-serif" font-size="10" fill="#64748B">신규 지원사업 시행 전후 비교</text>
+
+    <!-- Before/After comparison -->
+    <g transform="translate(20, 70)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">"소상공인 디지털 바우처" (11월 시행)</text>
+
+      <!-- Before bar -->
+      <text x="0" y="45" font-family="Arial, sans-serif" font-size="10" fill="#94A3B8">시행 전</text>
+      <rect x="60" y="32" width="120" height="20" rx="4" fill="#CBD5E1"/>
+      <text x="190" y="47" font-family="Arial, sans-serif" font-size="10" fill="#64748B">423건</text>
+
+      <!-- After bar -->
+      <text x="0" y="75" font-family="Arial, sans-serif" font-size="10" fill="#10B981">시행 후</text>
+      <rect x="60" y="62" width="300" height="20" rx="4" fill="url(#greenBar)"/>
+      <text x="370" y="77" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#059669">1,057건</text>
+
+      <!-- Change indicator -->
+      <rect x="220" y="90" width="80" height="24" rx="12" fill="#D1FAE5"/>
+      <text x="260" y="107" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#059669">+150%</text>
+    </g>
+
+    <!-- Sentiment -->
+    <g transform="translate(20, 155)">
+      <text x="0" y="15" font-family="Arial, sans-serif" font-size="10" fill="#475569">사용자 반응</text>
+      <rect x="80" y="2" width="100" height="16" rx="4" fill="#D1FAE5"/>
+      <text x="130" y="14" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#059669">긍정 78%</text>
+      <rect x="185" y="2" width="40" height="16" rx="4" fill="#FEF3C7"/>
+      <text x="205" y="14" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#B45309">중립</text>
+      <rect x="230" y="2" width="30" height="16" rx="4" fill="#FEE2E2"/>
+      <text x="245" y="14" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#DC2626">부정</text>
+    </g>
+  </g>
+
+  <!-- Bottom Summary Bar -->
+  <g transform="translate(20, 590)">
+    <rect x="0" y="0" width="860" height="90" rx="12" fill="white" filter="url(#cardShadow)"/>
+    <text x="30" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">활용 효과</text>
+
+    <!-- Effect boxes -->
+    <g transform="translate(30, 45)">
+      <rect x="0" y="0" width="190" height="35" rx="6" fill="#EFF6FF"/>
+      <text x="95" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#1E40AF">데이터 기반 신규 사업 기획</text>
+      <text x="95" y="28" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#3B82F6">정책 수요 예측</text>
+    </g>
+
+    <g transform="translate(235, 45)">
+      <rect x="0" y="0" width="190" height="35" rx="6" fill="#ECFDF5"/>
+      <text x="95" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#047857">예산 배분 최적화</text>
+      <text x="95" y="28" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#10B981">수요 기반 자원 배분</text>
+    </g>
+
+    <g transform="translate(440, 45)">
+      <rect x="0" y="0" width="190" height="35" rx="6" fill="#FEF3C7"/>
+      <text x="95" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400E">정책 홍보 타겟팅</text>
+      <text x="95" y="28" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#D97706">사각지대 해소</text>
+    </g>
+
+    <g transform="translate(645, 45)">
+      <rect x="0" y="0" width="190" height="35" rx="6" fill="#F3E8FF"/>
+      <text x="95" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#6D28D9">정책 효과 실시간 평가</text>
+      <text x="95" y="28" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#8B5CF6">즉각적 피드백 반영</text>
+    </g>
+  </g>
+</svg>

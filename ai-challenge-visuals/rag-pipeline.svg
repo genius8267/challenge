@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#faf5ff"/>
+      <stop offset="100%" style="stop-color:#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="step1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ef4444"/>
+      <stop offset="100%" style="stop-color:#dc2626"/>
+    </linearGradient>
+    <linearGradient id="step2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#ea580c"/>
+    </linearGradient>
+    <linearGradient id="step3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#eab308"/>
+      <stop offset="100%" style="stop-color:#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="step4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#16a34a"/>
+    </linearGradient>
+    <linearGradient id="step5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0891b2"/>
+    </linearGradient>
+    <linearGradient id="step6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#2563eb"/>
+    </linearGradient>
+    <linearGradient id="step7" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="600" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#1f2937" text-anchor="middle">RAG 파이프라인 구조</text>
+  <text x="600" y="72" font-family="Arial, sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">도메인 특화 검색 증강 생성(Retrieval-Augmented Generation) 시스템</text>
+
+  <!-- Step 1: Data Collection -->
+  <g transform="translate(60, 100)">
+    <rect x="0" y="0" width="350" height="80" rx="12" fill="white" stroke="#fee2e2" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="40" r="25" fill="url(#step1)"/>
+    <text x="40" y="47" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">1</text>
+    <text x="80" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">데이터 수집 및 전처리</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">정책 공고문, 매뉴얼, 콜로그, 법령 수집</text>
+    <text x="80" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">→ 구조적 청킹 → 메타데이터 태깅</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 420 140 L 460 140" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="470,140 460,135 460,145" fill="#9ca3af"/>
+
+  <!-- Step 2: Indexing -->
+  <g transform="translate(480, 100)">
+    <rect x="0" y="0" width="330" height="80" rx="12" fill="white" stroke="#ffedd5" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="40" r="25" fill="url(#step2)"/>
+    <text x="40" y="47" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">2</text>
+    <text x="80" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">인덱싱 및 임베딩</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">벡터 임베딩 생성 (의미 기반)</text>
+    <text x="80" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">+ BM25 키워드 인덱스 구축</text>
+  </g>
+
+  <!-- Arrow to DB -->
+  <path d="M 820 140 L 900 140 L 900 200" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="900,210 895,200 905,200" fill="#9ca3af"/>
+
+  <!-- Vector DB Box -->
+  <g transform="translate(820, 220)">
+    <rect x="0" y="0" width="160" height="100" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2" filter="url(#shadow)"/>
+    <text x="80" y="25" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">📦</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">벡터 DB</text>
+    <text x="80" y="68" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">FAISS / Pinecone</text>
+    <text x="80" y="85" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">+ Elasticsearch</text>
+  </g>
+
+  <!-- Step 3: Query Processing -->
+  <g transform="translate(60, 220)">
+    <rect x="0" y="0" width="350" height="80" rx="12" fill="white" stroke="#fef9c3" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="40" r="25" fill="url(#step3)"/>
+    <text x="40" y="47" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">3</text>
+    <text x="80" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">쿼리 처리</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">사용자 질의 분석 → Query Rewriting</text>
+    <text x="80" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">(복합 질의 분해) → 메타데이터 필터</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path d="M 235 300 L 235 340" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="235,350 230,340 240,340" fill="#9ca3af"/>
+
+  <!-- Step 4: Hybrid Search -->
+  <g transform="translate(60, 360)">
+    <rect x="0" y="0" width="350" height="100" rx="12" fill="white" stroke="#dcfce7" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="50" r="25" fill="url(#step4)"/>
+    <text x="40" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">4</text>
+    <text x="80" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">하이브리드 검색</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">벡터 검색 (의미론적 유사도)</text>
+    <text x="80" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">+ 키워드 검색 (BM25)</text>
+    <text x="80" y="85" font-family="Arial, sans-serif" font-size="10" fill="#059669" font-weight="bold">→ 초기 후보 문서 추출</text>
+  </g>
+
+  <!-- Connection to DB -->
+  <path d="M 410 410 L 600 410 L 600 270 L 810 270" stroke="#22c55e" stroke-width="2" stroke-dasharray="5,3"/>
+
+  <!-- Arrow 4 -->
+  <path d="M 420 410 L 460 410" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="470,410 460,405 460,415" fill="#9ca3af"/>
+
+  <!-- Step 5: Reranking -->
+  <g transform="translate(480, 360)">
+    <rect x="0" y="0" width="300" height="100" rx="12" fill="white" stroke="#cffafe" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="50" r="25" fill="url(#step5)"/>
+    <text x="40" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">5</text>
+    <text x="80" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">리랭킹</text>
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">Cross-Encoder 모델로</text>
+    <text x="80" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">질의-문서 관련성 재평가</text>
+    <text x="80" y="85" font-family="Arial, sans-serif" font-size="10" fill="#0891b2" font-weight="bold">→ 최적 근거 문서 선별</text>
+  </g>
+
+  <!-- Arrow 5 -->
+  <path d="M 630 460 L 630 500" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="630,510 625,500 635,500" fill="#9ca3af"/>
+
+  <!-- Step 6: Answer Generation -->
+  <g transform="translate(430, 520)">
+    <rect x="0" y="0" width="400" height="100" rx="12" fill="white" stroke="#dbeafe" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="50" r="25" fill="url(#step6)"/>
+    <text x="40" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">6</text>
+    <text x="85" y="30" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">답변 생성</text>
+    <text x="85" y="50" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">LLM에 근거 문서 + 프롬프트 전달</text>
+    <text x="85" y="65" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">컨텍스트 제약 답변 생성</text>
+    <text x="85" y="85" font-family="Arial, sans-serif" font-size="10" fill="#2563eb" font-weight="bold">→ 출처 명시</text>
+
+    <!-- LLM Icon -->
+    <rect x="280" y="20" width="100" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="330" y="45" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">🤖</text>
+    <text x="330" y="65" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1d4ed8" text-anchor="middle">LLM</text>
+  </g>
+
+  <!-- Arrow 6 -->
+  <path d="M 630 620 L 630 660" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="630,670 625,660 635,660" fill="#9ca3af"/>
+
+  <!-- Step 7: Verification -->
+  <g transform="translate(300, 680)">
+    <rect x="0" y="0" width="660" height="80" rx="12" fill="white" stroke="#ede9fe" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="40" cy="40" r="25" fill="url(#step7)"/>
+    <text x="40" y="47" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">7</text>
+    <text x="85" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1f2937">검증 및 가드레일</text>
+    <text x="85" y="48" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">Self-Checker로 답변 검증 → 환각 탐지 → 위험 주제 필터링</text>
+    <text x="85" y="68" font-family="Arial, sans-serif" font-size="10" fill="#7c3aed" font-weight="bold">→ 최종 응답 반환 (출처 포함)</text>
+
+    <!-- Output -->
+    <rect x="470" y="15" width="170" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <text x="555" y="38" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">✅</text>
+    <text x="555" y="55" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">신뢰성 높은 답변</text>
+  </g>
+
+  <!-- User Input Box -->
+  <g transform="translate(60, 360)">
+    <rect x="-50" y="-220" width="140" height="60" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="20" y="-195" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">👤</text>
+    <text x="20" y="-175" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1d4ed8" text-anchor="middle">사용자 질의</text>
+  </g>
+
+  <!-- Arrow from User to Step 3 -->
+  <path d="M 80 200 L 80 230" stroke="#3b82f6" stroke-width="2"/>
+  <polygon points="80,240 75,230 85,230" fill="#3b82f6"/>
+
+  <!-- Side info: Guardrail details -->
+  <g transform="translate(60, 520)">
+    <rect x="0" y="0" width="340" height="160" rx="10" fill="#fefce8" stroke="#fde047" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="170" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#854d0e" text-anchor="middle">⚠️ 환각 제어 체크포인트</text>
+
+    <text x="20" y="50" font-family="Arial, sans-serif" font-size="10" fill="#713f12">① 근거 충분성 검사</text>
+    <text x="30" y="65" font-family="Arial, sans-serif" font-size="9" fill="#78716c">불충분 시 → "정확한 답변 어려움" 안내</text>
+
+    <text x="20" y="85" font-family="Arial, sans-serif" font-size="10" fill="#713f12">② Self-Checker 검증</text>
+    <text x="30" y="100" font-family="Arial, sans-serif" font-size="9" fill="#78716c">생성 답변 ↔ 근거 문서 일치 여부 확인</text>
+
+    <text x="20" y="120" font-family="Arial, sans-serif" font-size="10" fill="#713f12">③ 위험 주제 필터링</text>
+    <text x="30" y="135" font-family="Arial, sans-serif" font-size="9" fill="#78716c">세무/법률 등 민감 주제 → 기관 안내로 제한</text>
+
+    <text x="20" y="155" font-family="Arial, sans-serif" font-size="10" fill="#713f12">④ 상담사 Handoff</text>
+    <text x="30" y="155" font-family="Arial, sans-serif" font-size="9" fill="#78716c"></text>
+  </g>
+
+  <!-- Performance targets -->
+  <g transform="translate(1000, 360)">
+    <rect x="0" y="0" width="160" height="200" rx="10" fill="white" stroke="#e5e7eb" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="80" y="25" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">📊 성능 목표</text>
+
+    <text x="20" y="55" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#6b7280">정확도</text>
+    <text x="20" y="72" font-family="Arial, sans-serif" font-size="10" fill="#22c55e">Q&amp;A: 85%+</text>
+
+    <text x="20" y="98" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#6b7280">추천 정확도</text>
+    <text x="20" y="115" font-family="Arial, sans-serif" font-size="10" fill="#22c55e">Top-3: 90%+</text>
+
+    <text x="20" y="141" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#6b7280">환각률</text>
+    <text x="20" y="158" font-family="Arial, sans-serif" font-size="10" fill="#ef4444">&lt;5%</text>
+
+    <text x="20" y="184" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#6b7280">응답 시간</text>
+    <text x="20" y="197" font-family="Arial, sans-serif" font-size="10" fill="#3b82f6">&lt;2초</text>
+  </g>
+</svg>
